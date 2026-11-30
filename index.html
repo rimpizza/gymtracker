@@ -10,15 +10,33 @@
 <meta name="apple-mobile-web-app-title" content="GymTracker">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script id="pre">try{var a=JSON.parse(localStorage.getItem("gt_app")||"{}");if(a.theme=="dark"||a.theme=="light")document.documentElement.setAttribute("data-theme",a.theme);if(a.lang)document.documentElement.lang=a.lang}catch(e){}</script>
 <style>
-:root{--bg:#f4f5f7;--card:#fff;--tx:#14171c;--mu:#6b7280;--ac:#ff5a1f;--ok:#0f9d58;--ko:#e5342b;--ln:#e5e7eb;--in:#f1f2f4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d10;--card:#171a20;--tx:#f2f3f5;--mu:#9aa0ab;--ln:#2a2e36;--in:#22262d;--ok:#22c55e;--ko:#ff4d4d;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0b0d10;--card:#171a20;--tx:#f2f3f5;--mu:#9aa0ab;--ln:#2a2e36;--in:#22262d;--ok:#22c55e;--ko:#ff4d4d;color-scheme:dark}
+:root{--bg:#f3efe7;--card:#fbf9f5;--tx:#15140f;--mu:#6d6a63;--ac:#ff5a1f;--onac:#1b0d04;--ok:#0f9d58;--ko:#d93025;--ln:#e2dcd0;--in:#ebe6dc;--bar:#111113;--barT:#f6f3ee;
+--ft:"Oswald","Archivo Narrow","Roboto Condensed",system-ui,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121416;--card:#1b1e21;--tx:#f3f1ed;--mu:#9aa0a6;--ln:#2b2f34;--in:#23272b;--ok:#22c55e;--ko:#ff5247;--bar:#0a0b0c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121416;--card:#1b1e21;--tx:#f3f1ed;--mu:#9aa0a6;--ln:#2b2f34;--in:#23272b;--ok:#22c55e;--ko:#ff5247;--bar:#0a0b0c;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer}
-.app{max-width:440px;margin:0 auto;padding:14px 14px 100px}
-h1{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin:4px 0 0;font-weight:800}
+.app{max-width:440px;margin:0 auto;padding:14px 14px 104px}
+#bar{position:sticky;top:0;z-index:40;background:var(--bar);padding-top:env(safe-area-inset-top,0px)}
+#bar .in{max-width:440px;margin:0 auto;height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 8px}
+#bar .wm{font-family:var(--ft);font-weight:700;font-size:21px;letter-spacing:.04em;color:var(--barT);font-style:italic}
+#bar .wm span{color:var(--ac)}
+#bar button{background:transparent;border:0;width:44px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--barT);border-radius:12px}
+#bar button:active{background:rgba(255,255,255,.12)}
+#bar button.hide{display:none}
+#wbar{position:sticky;top:calc(50px + env(safe-area-inset-top,0px));z-index:39;background:var(--bar);color:var(--barT)}
+#wbar .in{max-width:440px;margin:0 auto;height:46px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;border-top:1px solid rgba(255,255,255,.08)}
+#wbar b{font-family:var(--ft);font-size:17px;font-weight:600;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wbar button{background:transparent;border:0;color:var(--barT);width:44px;height:44px;border-radius:12px;font-size:18px}
+h1,h2,.num,.exn,.ttl{font-family:var(--ft);letter-spacing:.01em}
+.ttl{font-size:34px;font-weight:700;text-transform:uppercase;margin:6px 2px 12px;line-height:1}
+h1{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin:4px 0 0;font-weight:700}
 h2{font-size:22px;margin:0 0 12px;font-weight:800;text-transform:capitalize}
 .up{color:var(--ok)}.dn{color:var(--ko)}.eq{color:var(--mu)}
 .lbl{font-size:11px;color:var(--mu);text-transform:uppercase;letter-spacing:.08em;font-weight:700}
@@ -45,27 +63,58 @@ h2{font-size:22px;margin:0 0 12px;font-weight:800;text-transform:capitalize}
 .step .fld input::-webkit-inner-spin-button,.step .fld input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .step .fld small{font-size:11px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .step button{width:46px;height:48px;border:0;border-radius:11px;background:var(--card);color:var(--tx);font-size:24px;font-weight:700}
-.btn{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800;background:var(--ac);color:#fff}
-.btn.sec{background:var(--in);color:var(--tx);font-size:14px;padding:12px}
+.btn{width:100%;border:0;border-radius:14px;padding:16px;font-size:18px;font-weight:700;background:var(--ac);color:var(--onac);font-family:var(--ft);letter-spacing:.02em;text-transform:uppercase}
+.btn.sec{background:var(--in);color:var(--tx);font-size:15px;padding:12px;font-family:inherit;text-transform:none;letter-spacing:0;font-weight:700}
 input#q{width:100%;background:var(--card);color:var(--tx);border:1.5px solid var(--ln);border-radius:12px;padding:13px;font-size:16px;margin:10px 0;font-family:inherit}
 input#q:focus{outline:2px solid var(--ac)}
 .chip{display:inline-block;background:var(--in);color:var(--tx);border:1.5px solid var(--ln);border-radius:12px;padding:11px 15px;font-size:15px;font-weight:700;margin:6px 6px 0 0;min-height:44px;line-height:1.25;font-family:inherit;cursor:pointer}
-.chip.ac{background:var(--ac);color:#fff;border-color:var(--ac)}
+.chip.ac{background:var(--ac);color:var(--onac);border-color:var(--ac)}
 .chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .chips .chip{margin:0;width:100%;text-align:center;display:flex;align-items:center;justify-content:center}
 .cur{display:flex;align-items:center;gap:10px;background:var(--in);border-radius:12px;padding:12px;margin:10px 0 0}
 .cur b{font-size:16px}
+.wknav{display:flex;align-items:center;gap:8px;margin:0 0 10px}
+.wknav button{width:46px;height:46px;border-radius:12px;border:1px solid var(--ln);background:var(--card);color:var(--tx);font-size:22px;font-family:inherit;flex:none}
+.wknav button:disabled{opacity:.35}
+.wknav .wkl{flex:1;text-align:center;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:13px 6px;font-weight:700;font-size:15px}
+.wkc{display:flex;align-items:center;gap:9px;margin:0 2px 12px;font-size:15px;color:var(--mu)}
+.wkc svg{stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wkc b{color:var(--tx);font-size:16px}
+.wkl2{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px;color:var(--mu)}
+.wkl2 b{margin-left:auto;color:var(--tx);font-size:16px;font-weight:700}
+.wkl2 .pill{font-size:12px;padding:4px 8px}
+.exhd{text-align:center;margin:4px 0 14px}
+.exti{font-family:var(--ft);font-size:30px;font-weight:700;text-transform:uppercase;line-height:1.02;letter-spacing:.01em}
+.serie{display:inline-block;background:var(--ac);color:var(--onac);font-family:var(--ft);font-weight:600;font-size:14px;letter-spacing:.06em;text-transform:uppercase;padding:5px 12px;border-radius:8px;margin:9px 0 7px}
+.lastp{font-size:14px;color:var(--mu)}
+.big2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:2px 0 10px}
+.bigc{background:var(--card);border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.bigv{display:flex;align-items:baseline;justify-content:center;gap:4px;padding:14px 10px 10px}
+.bigv input{flex:1;min-width:0;background:transparent;border:0;color:var(--tx);font-family:var(--ft);font-size:clamp(26px,9.4vw,42px);font-weight:700;text-align:right;padding:0;-moz-appearance:textfield}
+.bigv input:focus{outline:2px solid var(--ac);border-radius:8px}
+.bigv input::-webkit-inner-spin-button,.bigv input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.bigv small{font-family:var(--ft);font-size:16px;font-weight:600;color:var(--mu);text-transform:uppercase;flex:none}
+.bigb{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ln)}
+.bigb button{background:var(--in);border:0;color:var(--tx);font-size:23px;font-weight:700;padding:11px 0;font-family:inherit}
+.bigb button:first-child{border-right:1px solid var(--ln)}
+.rowb{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:13px 14px;margin-bottom:8px;font-family:var(--ft);font-weight:600;font-size:16px;text-transform:uppercase;color:var(--tx);letter-spacing:.02em}
+.rowb.on{border-color:var(--ac);color:var(--ac)}
+.rowb.rest{text-transform:none;font-family:inherit;font-size:15px;font-weight:600;padding:7px 8px}
+.rowb.hl{border-color:var(--ac)}
+.rowb .mini{width:42px;height:38px;border:0;border-radius:9px;background:var(--in);color:var(--tx);font-size:19px;font-weight:700;font-family:inherit}
+.opt{background:transparent;border:0;color:var(--mu);font-size:13px;font-weight:700;padding:4px 0 10px;font-family:inherit}
+.lnk{display:block;width:100%;background:transparent;border:0;color:var(--tx);font-size:15px;font-weight:700;text-decoration:underline;padding:16px 0 4px;font-family:inherit}
 .wname{width:100%;background:transparent;border:0;border-bottom:1.5px dashed var(--ln);color:var(--tx);font-size:22px;font-weight:800;font-family:inherit;padding:2px 0 4px;letter-spacing:-.02em}
 .wname:focus{outline:none;border-bottom-color:var(--ac)}
 .lt{font-size:12px;font-weight:800;color:var(--ac);margin:12px 4px 4px}
 .pk{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--ln);color:var(--tx);border-radius:12px;padding:13px;margin-bottom:6px;font-size:15px;font-weight:700;text-align:left}
 .pk small{color:var(--mu);font-weight:600}
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--ln);padding:8px 14px calc(8px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;justify-content:center;z-index:5}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--ln);padding:0 8px calc(6px + env(safe-area-inset-bottom,0px));display:flex;gap:4px;justify-content:center;z-index:5}
 nav button{flex:1;max-width:200px;background:transparent;border:0;color:var(--mu);font-weight:800;font-size:13px;padding:9px;border-radius:12px}
 nav button.on{background:var(--in);color:var(--ac)}
-#toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-90px);background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:10px 16px;font-weight:800;font-size:15px;z-index:20;transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap}
+#toast{position:fixed;z-index:90;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translate(-50%,-90px);background:var(--card);border:2px solid var(--ln);border-radius:14px;padding:10px 16px;font-weight:800;font-size:15px;z-index:20;transition:transform .25s;box-shadow:0 8px 24px rgba(0,0,0,.25);white-space:nowrap}
 #toast.show{transform:translate(-50%,0)}#toast.up{border-color:var(--ok)}#toast.dn{border-color:var(--ko)}
-#rest{position:fixed;inset:0;background:rgba(8,10,13,.92);z-index:15;display:none;align-items:center;justify-content:center;padding:20px;color:#fff}
+#rest{position:fixed;inset:0;background:rgba(8,10,13,.95);z-index:80;display:none;align-items:center;justify-content:center;padding:20px;color:#fff}
 #rest .box{width:100%;max-width:380px;text-align:center}
 #rest .big{font-size:56px;font-weight:800;margin-top:-100px;position:relative;height:0;top:0}
 .ring{position:relative;width:200px;height:200px;margin:0 auto 16px}
@@ -79,7 +128,7 @@ nav button.on{background:var(--in);color:var(--ac)}
 .cd i{display:block;width:100%;border-radius:5px;min-height:4px;background:var(--mu)}
 .cd.up i{background:var(--ok)}.cd.dn i{background:var(--ko)}.cd span{font-size:10px;color:var(--mu)}
 .rec{padding:8px 0;font-weight:700}.hide{display:none}svg{display:block}
-.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.hd{display:none;justify-content:space-between;align-items:flex-start;gap:10px}
 .lg{display:flex;background:var(--in);border-radius:10px;padding:3px;margin-top:2px}
 .lg button{border:1.5px solid transparent;flex:none;background:transparent;padding:5px 7px;border-radius:9px;line-height:0;opacity:.45;filter:grayscale(.7)}
 .lg button.on{background:var(--card);border-color:var(--ac);opacity:1;filter:none}
@@ -102,16 +151,19 @@ nav button.on{background:var(--in);color:var(--ac)}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
 .wdn{font-size:10px;color:var(--mu);text-align:center;font-weight:700;text-transform:uppercase}
 .dc{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:9px;font-size:13px;font-weight:700;background:var(--in);color:var(--mu);border:0;padding:0;font-family:inherit}
-button.dc.g,.dc.g{background:var(--ok);color:#fff;font-weight:800;cursor:pointer}
+button.dc.g,.dc.g{background:var(--ok);color:#fff;font-weight:800;cursor:pointer;border:1.5px solid var(--ok)}
 .dc.t{outline:2px solid var(--ac);outline-offset:1px}
-#day{position:fixed;inset:0;background:var(--bg);z-index:12;overflow:auto;padding:14px}
+#set{position:fixed;inset:0;background:var(--bg);z-index:60;overflow:auto;padding:14px 14px 40px}
+#day{position:fixed;inset:0;background:var(--bg);z-index:70;overflow:auto;padding:14px}
 .dwrap{max-width:440px;margin:0 auto;padding-bottom:40px}
 .wl2{padding:10px 0;border-top:1px solid var(--ln)}
-nav button{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:11px;padding:6px 2px;max-width:none}
-nav button span:first-child{font-size:19px}
-button.dc.r,.dc.r{background:var(--ko);color:#fff;font-weight:800;cursor:pointer}
-button.dc.rest,.dc.rest{background:#3b82f6;color:#fff;font-weight:800;cursor:pointer}
-.dc.has{position:relative}.dc.has::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:#fff}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;padding:7px 2px 5px;max-width:none;min-height:48px}
+nav button svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav button.on{background:transparent;color:var(--ac)}
+nav button.on::before{content:"";position:absolute;top:0;width:26px;height:3px;border-radius:0 0 3px 3px;background:var(--ac)}
+button.dc.r,.dc.r{background:transparent;color:var(--ko);border:1.5px solid var(--ko);opacity:.55;font-weight:700;cursor:pointer}
+button.dc.rest,.dc.rest{background:transparent;color:#3b82f6;border:1.5px solid #3b82f6;font-weight:700;cursor:pointer}
+.dc.has{position:relative}.dc.has::after{content:"";position:absolute;bottom:3px;width:4px;height:4px;border-radius:50%;background:currentColor}
 .pkr{display:flex;gap:6px;align-items:center}
 .pkr .pk{margin:0;flex:1}
 .pkr .ro{height:46px;width:40px;font-size:15px}
@@ -144,9 +196,11 @@ button.dc.rest,.dc.rest{background:#3b82f6;color:#fff;font-weight:800;cursor:poi
 <body>
 <div id="splash" onclick="hideSplash()"><img src="splash.jpg" alt=""><div class="sh"></div><div class="sp"><div class="st">GymTracker</div><div class="ss" id="sps">Chargement…</div><div class="sb"><i></i></div></div></div>
 <div id="toast"></div>
+<header id="bar"><div class="in"><span style="width:44px"></span><div class="wm">GYM<span>TRACKER</span></div>
+<button onclick="openSet()" aria-label="Parametres" id="gear"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button></div></header>
+<div id="wbar" class="hide"><div class="in"></div></div>
+<div id="set" class="hide"></div>
 <div class="app">
-  <div class="hd"><button class="me" id="me" onclick="onbOpen(true)"></button>
-  <div class="lg"><button id="l-fr" onclick="setLang('fr')" aria-label="Francais" title="Francais"><svg viewBox="0 0 9 6" width="26" height="18"><rect width="3" height="6" fill="#0055a4"/><rect x="3" width="3" height="6" fill="#fff"/><rect x="6" width="3" height="6" fill="#ef4135"/></svg></button><button id="l-en" onclick="setLang('en')" aria-label="English" title="English"><svg viewBox="0 0 19 10" width="26" height="18"><rect width="19" height="10" fill="#fff"/><g fill="#b22234"><rect width="19" height="1"/><rect y="2" width="19" height="1"/><rect y="4" width="19" height="1"/><rect y="6" width="19" height="1"/><rect y="8" width="19" height="1"/></g><rect width="8" height="5" fill="#3c3b6e"/></svg></button><button id="l-ko" onclick="setLang('ko')" aria-label="한국어" title="한국어"><svg viewBox="0 0 30 20" width="26" height="18"><rect width="30" height="20" fill="#fff"/><g transform="translate(15,10)"><path d="M-4 0a4 4 0 0 1 8 0a2 2 0 0 0-4 0a2 2 0 0 1-4 0z" fill="#cd2e3a"/><path d="M-4 0a4 4 0 0 0 8 0a2 2 0 0 1-4 0a2 2 0 0 0-4 0z" fill="#0047a0"/></g><g fill="#000"><g transform="translate(6,5) rotate(-56)"><rect x="-2.6" y="-1.6" width="5.2" height="0.9"/><rect x="-2.6" y="-0.45" width="5.2" height="0.9"/><rect x="-2.6" y="0.7" width="5.2" height="0.9"/></g><g transform="translate(24,15) rotate(-56)"><rect x="-2.6" y="-1.6" width="5.2" height="0.9"/><rect x="-2.6" y="-0.45" width="5.2" height="0.9"/><rect x="-2.6" y="0.7" width="5.2" height="0.9"/></g><g transform="translate(24,5) rotate(56)"><rect x="-2.6" y="-1.6" width="5.2" height="0.9"/><rect x="-2.6" y="-0.45" width="5.2" height="0.9"/><rect x="-2.6" y="0.7" width="5.2" height="0.9"/></g><g transform="translate(6,15) rotate(56)"><rect x="-2.6" y="-1.6" width="5.2" height="0.9"/><rect x="-2.6" y="-0.45" width="5.2" height="0.9"/><rect x="-2.6" y="0.7" width="5.2" height="0.9"/></g></g></svg></button></div></div>
   <div id="onb" class="hide"></div>
   <div id="main">
     <section id="v-home"></section>
@@ -164,18 +218,50 @@ button.dc.rest,.dc.rest{background:#3b82f6;color:#fff;font-weight:800;cursor:poi
   <button id="t-weight" onclick="tab('weight')"></button>
 </nav>
 <script>
+const SVG={
+home:'<svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.6V20h13V9.6"/><path d="M9.8 20v-5.4h4.4V20"/></svg>',
+tpl:'<svg viewBox="0 0 24 24"><rect x="3.2" y="4.8" width="17.6" height="16" rx="2.6"/><path d="M8 3v3.6M16 3v3.6M3.2 9.8h17.6"/></svg>',
+prog:'<svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-5"/></svg>',
+weight:'<svg viewBox="0 0 24 24"><rect x="3.2" y="4.6" width="17.6" height="15.2" rx="4"/><path d="M8.4 10.2c0-2 1.6-3.4 3.6-3.4s3.6 1.4 3.6 3.4"/><path d="M12 10.2 10.2 13"/></svg>'};
+const NAVI=[["home",SVG.home],["tpl",SVG.tpl],["prog",SVG.prog],["weight",SVG.weight]];
 const T={
-fr:{home:"Accueil",tpl:"Mes séances",prog:"Progrès",welcome:"Bienvenue 👋",profile:"Mon profil",welcomeH:"Crée ton profil, ça prend 10 secondes.",nick:"Ton pseudo",photoH:"Touche le cercle pour ajouter une photo",lets:"C’est parti",saveBtn:"Enregistrer",cancel:"Annuler",hello:"Salut",ready:"On s’entraîne aujourd’hui ?",create:"＋ Créer une séance",noTpl:"Aucune séance enregistrée pour l’instant. Crée ta première séance : ajoute tes exercices dans l’ordre, donne-lui un nom, et tu pourras la relancer en un tap.",relaunch:"Relancer une séance",exos:"exos",lastd:"dernière fois",tplEmpty:"Tes séances enregistrées apparaîtront ici. Termine une séance et donne-lui un nom pour la retrouver.",delC:"Confirmer ?",newW:"Nouvelle séance",cancelW:"Annuler la séance",cont:"← Continuer la séance",nameP:"Nom de la séance (ex. Pec-bras)",saveEnd:"Enregistrer la séance",endNo:"Terminer sans enregistrer",doneEnd:"Terminer la séance",savedT:"Séance enregistrée ✓",needName:"Donne un nom à ta séance",base:"Première séance enregistrée : c’est ta base de départ 💪",saveH:"Garde-la dans Mes séances pour la relancer en un tap.",noProg:"Fais ta première séance pour voir tes progrès ici.",back:"← Retour",search:"Nom de ton exercice…",cx:"＋ Créer",none:"Aucun exercice.",last:"Dernière fois",sets:"séries",first:"Première fois : tu fixes la barre",set:"Série",start:"OK ✓ · lancer le repos",fin:"Exercice terminé",empty:"Ajoute tes exercices dans l’ordre où tu les fais : écris simplement leur nom. Tu pourras tout préparer avant d’aller à la salle.",add:"＋ Ajouter un exercice",tap:"toucher pour ouvrir",nw:"Nouveau",best:"meilleure",bilan:"Bilan de la séance",cmp:"exos comparés",on:"sur",good:"Séance en progrès 🟢 Tu es plus fort que la dernière fois.",bad:"Séance en retrait 🔴 Pas grave, la prochaine sera meilleure.",flat:"Séance stable, tu tiens ton niveau.",same:"= pareil",rep:"rép",record:"Record !",restL:"Repos",next:"Ensuite : série",skip:"Passer le repos",time:"C’est l’heure !",go:"Je commence la série",rbs:"Repos entre les séries",custom:"perso",pickRest:"choisis ton temps de repos",pTot:"Force totale estimée",pTotH:"Estimation de ta charge max, tous exercices cumulés, vs la séance précédente",mine:"Mes exercices",mineH:"🏆 = record battu à ta dernière séance",fe:"Force estimée",dist:"Distance",vol:"Volume par semaine (kg soulevés)",volH:"Vert = plus que la semaine d’avant, rouge = moins.",recs:"Records récents",norec:"Pas encore de record, ça arrive 💪",loc:"fr-FR",myPR:"Mes PR",prNone:"Pas encore de séance avec cet exercice.",other:"Autre exercice…",mytpl:"Mes modèles",rerun:"Relancer cette séance",tv:"Volume total",startW:"▶ Commencer une séance",savedW:"Séances enregistrées",renB:"Renommer",renT:"Nouveau nom de la séance",editW:"✏️ Modifier mes séances",editH:"Touche une séance pour ajouter, retirer ou réordonner ses exercices, puis sauvegarde.",typeHint:"Écris le nom de ton exercice, comme tu le connais. Tu choisiras ensuite la partie du corps.",which:"Quelle partie du corps ?",dur:"Durée de la séance",moveD:"Changer la date de la séance",weight:"Poids",wSetup:"Pour commencer, indique ta taille et ton poids.",wH:"Taille (cm)",wK:"Poids (kg)",wGo:"Commencer",wBmi:"IMC",wNorm:"Poids normal pour ta taille",wIn:"Tu es dans la zone normale ✓",wAbove:"au-dessus de la zone normale",wBelow:"en dessous de la zone normale",wNote:"L’IMC est indicatif : il ne distingue pas le muscle de la graisse.",wAdd:"Ajouter une pesée",wAddB:"Ajouter",wCurve:"Évolution du poids",wNone:"Ajoute d’autres pesées pour voir ta courbe.",wFrom:"depuis le",wHist:"Historique des pesées",wEditH:"Taille",wAll:"Tout",wBad:"Entre une taille (100–250 cm) et un poids valides.",rUnder:"Sous-poids",rNormal:"Poids normal",rOver:"Surpoids",rObese1:"Obésité modérée",rObese2:"Obésité sévère",rateQ:"Comment était ta séance ?",rl1:"Très mauvaise",rl2:"Mauvaise",rl3:"Moyenne",rl4:"Bonne",rl5:"Super bonne",rateWhy:"Pourquoi ? (optionnel) ex. bien dormi, fatigué, bench au top…",lastPerf:"Dernière perf",missT:"Pas de séance ce jour-là",missQ:"Pourquoi pas de séance ?",missD:"Détail (optionnel)",missS:"Enregistrer la raison",missUp:"Modifier la raison",missEdit:"Touche une autre raison pour la changer :",missC:"Effacer la raison",lgG:"Séance",lgR:"Manquée",lgB:"Repos",addN:"Ajouter une note",editN:"Modifier la note",restSet:"🛌 Marquer comme jour de repos",restOn:"🛌 Jour de repos",futureT:"Jour à venir",futureH:"Tu peux déjà le prévoir comme jour de repos.",todayT:"Aujourd’hui",planned:"Séance prévue",doneAdd:"✓ Ma séance est prête",addedT:"ajouté",tapLog:"toucher pour noter tes séries",planS:"séries prévues",startLog:"Commencer à noter",readyH:"Ajoute tous tes exercices maintenant, dans l’ordre. À la salle, tu n’auras plus qu’à noter tes séries.",beginW:"▶ Commencer la séance",resumeW:"▶ Reprendre",saveLater:"💾 Sauvegarder pour plus tard",saveLaterH:"Enregistre la séance sans la commencer. Tu la relanceras depuis l’accueil une fois à la salle.",nextEx:"Exercice terminé →",prepT:"Séance prête",prepH:"Touche « Commencer la séance » quand tu y es : le chrono démarre et tu enchaînes les exercices dans l’ordre.",tapOpen:"toucher pour ouvrir",delW:"🗑 Supprimer la séance",delQ:"Supprimer cette séance ? C’est définitif.",delY:"Oui, supprimer",delN:"Non, garder",pickEx:"Choisis un exercice",advT:"💡 Conseils",advFew:"Enregistre au moins deux séances pour des conseils précis.",injBtn:"🤕 Blessure ou reprise",injT:"Blessure",injQ:"Où as-tu mal ?",injP:"Où en es-tu ?",injNow:"J’ai mal en ce moment",injBack:"Je reprends après une blessure",injD:"Détail (optionnel)",injS:"Enregistrer",injOff:"Retirer la blessure",injOn:"Séance adaptée",recW:"Charge conseillée",recWh:"de ta meilleure charge sans blessure",useW:"Utiliser cette charge",notAff:"Cet exercice ne sollicite pas la zone blessée : charge normale.",injCare:"Arrête net si la douleur revient, et préfère des reps lentes et contrôlées.",injRep:"Vise 10 à 12 reps faciles plutôt que lourd.",warm:"🔥 Échauffement",warmS:"échauff.",warmH:"Ne compte pas dans tes stats",okW:"OK ✓ · échauffement",cMin:"Durée (min)",cSpd:"Vitesse (km/h)",cInc:"Inclinaison (%)",okC:"OK ✓ · bloc terminé",blocC:"Bloc",pauseB:"⏸ Mettre en pause",resumeB:"▶ Reprendre la séance",pausedT:"Séance en pause",ongoingT:"Séance en cours",tapBack:"toucher pour y revenir",measT:"Mesure",mW:"🏋️ Charge × reps",mT:"⏱ Temps",mC:"🏃 Cardio",measH:"Comment cet exercice se mesure",tSec:"secondes",tHold:"Maintien",holdGo:"▶ Lancer le maintien",holdRun:"Maintien en cours",holdKeep:"Tiens la position 💪",holdStop:"J’arrête maintenant",holdDone:"Terminé 💪",holdOk:"✓ C’est fait",holdNo:"OK ✓ sans chrono",heldT:"Maintien tenu",tBest:"meilleur",newCat:"＋ Nouvelle catégorie",newCatP:"Nom de la catégorie…",newCatOk:"Créer",tTot:"total",cKm:"km",cSpdL:"km/h",cMinL:"min",cIncL:"% pente",cLvlL:"niveau",cMode:"Machine",cSpeed:"Distance calculée depuis la vitesse et la durée",cAvg:"Vitesse moyenne",catCh:"Catégorie",catChH:"Change-la si l’exercice est mal classé",mTapis:"🏃 Tapis",mVelo:"🚴 Vélo",mRame:"🚣 Rameur",mEllip:"⭕ Elliptique",mOther:"Autre",isCardio:"Exercice cardio",dataT:"Mes données",expB:"⬇️ Exporter mes données",impB:"⬆️ Importer un fichier",dataH:"Sauvegarde tout (profil, séances, historique, poids) dans un fichier. Garde-le : il te permet de retrouver tes données sur un autre téléphone ou après un nettoyage du navigateur.",impOk:"Données importées ✓",impKo:"Fichier illisible",impAsk:"Remplacer toutes tes données actuelles par ce fichier ?",yes:"Oui, remplacer",no:"Annuler",instT:"📱 Installer sur ton téléphone",instI:"iPhone : bouton Partager, puis « Sur l’écran d’accueil ».",instA:"Android : menu ⋮, puis « Installer l’application »."},
-en:{home:"Home",tpl:"My workouts",prog:"Progress",welcome:"Welcome 👋",profile:"My profile",welcomeH:"Create your profile, it takes 10 seconds.",nick:"Your nickname",photoH:"Tap the circle to add a photo",lets:"Let’s go",saveBtn:"Save",cancel:"Cancel",hello:"Hi",ready:"Training today?",create:"＋ Create a workout",noTpl:"No saved workout yet. Create your first one: add your exercises in order, give it a name, and you can restart it in one tap.",relaunch:"Restart a workout",exos:"exercises",lastd:"last time",tplEmpty:"Your saved workouts will show up here. Finish a workout and name it to find it again.",delC:"Confirm?",newW:"New workout",cancelW:"Cancel workout",cont:"← Keep going",nameP:"Workout name (e.g. Chest & arms)",saveEnd:"Save workout",endNo:"Finish without saving",doneEnd:"Finish workout",savedT:"Workout saved ✓",needName:"Give your workout a name",base:"First workout logged: this is your starting point 💪",saveH:"Keep it in My workouts to restart it in one tap.",noProg:"Do your first workout to see your progress here.",back:"← Back",search:"Your exercise name…",cx:"＋ Create",none:"No exercise.",last:"Last time",sets:"sets",first:"First time: you set the bar",set:"Set",start:"OK ✓ · start rest",fin:"Exercise done",empty:"Add your exercises in the order you do them: just type their name. You can prepare everything before going to the gym.",add:"＋ Add an exercise",tap:"tap to open",nw:"New",best:"best",bilan:"Workout summary",cmp:"exercises compared",on:"out of",good:"Progress today 🟢 You’re stronger than last time.",bad:"Down today 🔴 No worries, the next one will be better.",flat:"Steady session, you’re holding your level.",same:"= same",rep:"rep",record:"Record!",restL:"Rest",next:"Next: set",skip:"Skip rest",time:"Time’s up!",go:"Start set",rbs:"Rest between sets",custom:"custom",pickRest:"pick your rest time",pTot:"Estimated total strength",pTotH:"Estimate of your max load, all exercises combined, vs the previous workout",mine:"My exercises",mineH:"🏆 = personal record beaten in your last workout",fe:"Est. strength",dist:"Distance",vol:"Weekly volume (kg lifted)",volH:"Green = more than the week before, red = less.",recs:"Recent records",norec:"No record yet, it’s coming 💪",loc:"en-US",myPR:"My PRs",prNone:"No workout logged with this exercise yet.",other:"Other exercise…",mytpl:"My templates",rerun:"Restart this workout",tv:"Total volume",startW:"▶ Start a workout",savedW:"Saved workouts",renB:"Rename",renT:"New workout name",editW:"✏️ Edit my workouts",editH:"Tap a workout to add, remove or reorder its exercises, then save.",typeHint:"Type your exercise name the way you know it. You’ll then pick the body part.",which:"Which body part?",dur:"Workout duration",moveD:"Change workout date",weight:"Weight",wSetup:"To start, enter your height and weight.",wH:"Height (cm)",wK:"Weight (kg)",wGo:"Start",wBmi:"BMI",wNorm:"Normal weight for your height",wIn:"You’re in the normal range ✓",wAbove:"above the normal range",wBelow:"below the normal range",wNote:"BMI is only indicative: it can’t tell muscle from fat.",wAdd:"Add a weigh-in",wAddB:"Add",wCurve:"Weight over time",wNone:"Add more weigh-ins to see your curve.",wFrom:"since",wHist:"Weigh-in history",wEditH:"Height",wAll:"All",wBad:"Enter a valid height (100–250 cm) and weight.",rUnder:"Underweight",rNormal:"Normal weight",rOver:"Overweight",rObese1:"Moderate obesity",rObese2:"Severe obesity",rateQ:"How was your workout?",rl1:"Terrible",rl2:"Bad",rl3:"Okay",rl4:"Good",rl5:"Great",rateWhy:"Why? (optional) e.g. slept well, tired, bench felt great…",lastPerf:"Last performance",missT:"No workout that day",missQ:"Why no workout?",missD:"Details (optional)",missS:"Save the reason",missUp:"Update the reason",missEdit:"Tap another reason to change it:",missC:"Clear reason",lgG:"Workout",lgR:"Missed",lgB:"Rest",addN:"Add a note",editN:"Edit note",restSet:"🛌 Mark as rest day",restOn:"🛌 Rest day",futureT:"Upcoming day",futureH:"You can already plan it as a rest day.",todayT:"Today",planned:"Planned workout",doneAdd:"✓ My workout is ready",addedT:"added",tapLog:"tap to log your sets",planS:"planned sets",startLog:"Start logging",readyH:"Add all your exercises now, in order. At the gym you’ll only have to log your sets.",beginW:"▶ Start the workout",resumeW:"▶ Resume",saveLater:"💾 Save for later",saveLaterH:"Saves the workout without starting it. Launch it from Home once you are at the gym.",nextEx:"Exercise done →",prepT:"Workout ready",prepH:"Tap “Start the workout” when you’re there: the timer starts and you go through the exercises in order.",tapOpen:"tap to open",delW:"🗑 Delete this workout",delQ:"Delete this workout? This can’t be undone.",delY:"Yes, delete",delN:"No, keep it",pickEx:"Pick an exercise",advT:"💡 Tips",advFew:"Log at least two workouts for precise tips.",injBtn:"🤕 Injury or comeback",injT:"Injury",injQ:"Where does it hurt?",injP:"Where are you at?",injNow:"It hurts right now",injBack:"Coming back from an injury",injD:"Details (optional)",injS:"Save",injOff:"Remove injury",injOn:"Adapted workout",recW:"Suggested load",recWh:"of your best injury-free load",useW:"Use this load",notAff:"This exercise doesn’t use the injured area: normal load.",injCare:"Stop at once if the pain comes back, and keep the reps slow and controlled.",injRep:"Aim for an easy 10 to 12 reps rather than heavy.",warm:"🔥 Warm-up",warmS:"warm-up",warmH:"Doesn’t count in your stats",okW:"OK ✓ · warm-up",cMin:"Duration (min)",cSpd:"Speed (km/h)",cInc:"Incline (%)",okC:"OK ✓ · block done",blocC:"Block",pauseB:"⏸ Pause workout",resumeB:"▶ Resume workout",pausedT:"Workout paused",ongoingT:"Workout in progress",tapBack:"tap to go back to it",measT:"Measure",mW:"🏋️ Weight × reps",mT:"⏱ Time",mC:"🏃 Cardio",measH:"How this exercise is measured",tSec:"seconds",tHold:"Hold",holdGo:"▶ Start the hold",holdRun:"Hold in progress",holdKeep:"Keep the position 💪",holdStop:"I stop now",holdDone:"Done 💪",holdOk:"✓ Done",holdNo:"OK ✓ no timer",heldT:"Hold completed",tBest:"best",newCat:"＋ New category",newCatP:"Category name…",newCatOk:"Create",tTot:"total",cKm:"km",cSpdL:"km/h",cMinL:"min",cIncL:"% incline",cLvlL:"level",cMode:"Machine",cSpeed:"Distance from speed and duration",cAvg:"Avg speed",catCh:"Category",catChH:"Change it if the exercise is in the wrong one",mTapis:"🏃 Treadmill",mVelo:"🚴 Bike",mRame:"🚣 Rower",mEllip:"⭕ Elliptical",mOther:"Other",isCardio:"Cardio exercise",dataT:"My data",expB:"⬇️ Export my data",impB:"⬆️ Import a file",dataH:"Saves everything (profile, workouts, history, weight) to a file. Keep it: it lets you restore your data on another phone or after clearing your browser.",impOk:"Data imported ✓",impKo:"Unreadable file",impAsk:"Replace all your current data with this file?",yes:"Yes, replace",no:"Cancel",instT:"📱 Install on your phone",instI:"iPhone: Share button, then “Add to Home Screen”.",instA:"Android: ⋮ menu, then “Install app”."},
-ko:{home:"홈",tpl:"캘린더",prog:"기록",welcome:"환영합니다 👋",profile:"내 프로필",welcomeH:"프로필을 만들어 주세요. 10초면 됩니다.",nick:"닉네임",photoH:"원을 눌러 사진을 추가하세요",lets:"시작하기",saveBtn:"저장",cancel:"취소",hello:"안녕하세요",ready:"오늘 운동하시나요?",create:"＋ 운동 만들기",noTpl:"저장된 운동이 아직 없습니다. 첫 운동을 만들어 보세요: 종목을 순서대로 추가하고 이름을 붙이면 다음부터 한 번에 시작할 수 있습니다.",relaunch:"운동 다시 시작",exos:"종목",lastd:"최근",tplEmpty:"저장한 운동이 여기에 표시됩니다. 운동을 마치고 이름을 붙여 보세요.",delC:"삭제할까요?",newW:"새 운동",cancelW:"운동 취소",cont:"← 운동 계속하기",nameP:"운동 이름 (예: 가슴·팔)",saveEnd:"운동 저장",endNo:"저장하지 않고 종료",doneEnd:"운동 종료",savedT:"저장했습니다 ✓",needName:"운동 이름을 입력하세요",base:"첫 운동 기록 완료: 여기가 출발점입니다 💪",saveH:"내 운동에 저장하면 다음부터 한 번에 시작할 수 있습니다.",noProg:"첫 운동을 마치면 여기에 기록이 표시됩니다.",back:"← 뒤로",search:"종목 이름 입력…",cx:"＋ 만들기",none:"종목이 없습니다.",last:"지난 기록",sets:"세트",first:"첫 기록: 기준을 만들어 보세요",set:"세트",start:"확인 ✓ · 휴식 시작",fin:"종목 완료",empty:"하는 순서대로 종목을 추가하세요. 이름만 입력하면 됩니다. 헬스장에 가기 전에 미리 준비할 수 있습니다.",add:"＋ 종목 추가",tap:"눌러서 세트 기록",nw:"신규",best:"최고",bilan:"운동 요약",cmp:"개 종목 비교",on:"/",good:"오늘은 성장 🟢 지난번보다 강해졌습니다.",bad:"오늘은 하락 🔴 괜찮습니다, 다음이 더 좋을 거예요.",flat:"안정적인 운동, 수준을 유지했습니다.",same:"= 동일",rep:"회",record:"신기록!",restL:"휴식",next:"다음: 세트",skip:"휴식 건너뛰기",time:"시간이 됐습니다!",go:"세트 시작",rbs:"세트 사이 휴식",custom:"사용자 설정",pickRest:"휴식 시간을 선택하세요",pTot:"총 추정 근력",pTotH:"전 종목 합산 최대 중량 추정치, 지난 운동 대비",mine:"내 종목",mineH:"🏆 = 지난 운동에서 개인 기록 경신",fe:"추정 근력",dist:"거리",vol:"주간 볼륨 (든 무게)",volH:"초록 = 지난주보다 많음, 빨강 = 적음.",recs:"최근 기록",norec:"아직 기록이 없습니다. 곧 나옵니다 💪",loc:"ko-KR",myPR:"내 최고 기록",prNone:"이 종목의 운동 기록이 아직 없습니다.",other:"다른 종목…",mytpl:"내 템플릿",rerun:"이 운동 다시 하기",tv:"총 볼륨",startW:"▶ 운동 시작",savedW:"저장된 운동",renB:"이름 변경",renT:"새 운동 이름",editW:"✏️ 내 운동 수정",editH:"운동을 눌러 종목을 추가·삭제·정렬한 뒤 저장하세요.",typeHint:"알고 있는 이름 그대로 입력하세요. 다음 단계에서 부위를 고릅니다.",which:"어느 부위인가요?",dur:"운동 시간",moveD:"운동 날짜 변경",weight:"체중",wSetup:"시작하려면 키와 체중을 입력하세요.",wH:"키 (cm)",wK:"체중 (kg)",wGo:"시작",wBmi:"BMI",wNorm:"키에 맞는 정상 체중",wIn:"정상 범위입니다 ✓",wAbove:"정상 범위보다 많음",wBelow:"정상 범위보다 적음",wNote:"BMI는 참고용입니다. 근육과 지방을 구분하지 못합니다.",wAdd:"체중 추가",wAddB:"추가",wCurve:"체중 변화",wNone:"기록을 더 추가하면 그래프가 표시됩니다.",wFrom:"이후",wHist:"측정 기록",wEditH:"키",wAll:"전체",wBad:"올바른 키(100–250 cm)와 체중을 입력하세요.",rUnder:"저체중",rNormal:"정상 체중",rOver:"과체중",rObese1:"비만",rObese2:"고도비만",rateQ:"오늘 운동은 어땠나요?",rl1:"매우 나쁨",rl2:"나쁨",rl3:"보통",rl4:"좋음",rl5:"매우 좋음",rateWhy:"이유는? (선택) 예: 잘 잤다, 피곤했다, 벤치 컨디션 최고…",lastPerf:"지난 기록",missT:"이 날은 운동 없음",missQ:"운동하지 않은 이유는?",missD:"상세 (선택)",missS:"이유 저장",missUp:"이유 수정",missEdit:"다른 이유를 눌러 변경하세요:",it:"항목",missC:"이유 삭제",lgG:"운동",lgR:"미실시",lgB:"휴식",addN:"메모 추가",editN:"메모 수정",restSet:"🛌 휴식일로 표시",restOn:"🛌 휴식일",futureT:"예정일",futureH:"미리 휴식일로 정해둘 수 있습니다.",todayT:"오늘",planned:"예정된 운동",doneAdd:"✓ 운동 준비 완료",addedT:"추가됨",tapLog:"눌러서 세트 기록",planS:"예정 세트",startLog:"기록 시작",readyH:"지금 모든 종목을 순서대로 추가하세요. 헬스장에서는 세트만 기록하면 됩니다.",beginW:"▶ 운동 시작하기",resumeW:"▶ 이어서",saveLater:"💾 나중을 위해 저장",saveLaterH:"시작하지 않고 저장합니다. 헬스장에 도착하면 홈에서 실행하세요.",nextEx:"종목 완료 →",prepT:"운동 준비 완료",prepH:"도착하면 “운동 시작하기”를 누르세요. 타이머가 시작되고 순서대로 진행됩니다.",tapOpen:"눌러서 열기",delW:"🗑 이 운동 삭제",delQ:"이 운동을 삭제할까요? 되돌릴 수 없습니다.",delY:"네, 삭제",delN:"아니요, 유지",pickEx:"종목 선택",advT:"💡 조언",advFew:"정확한 조언을 위해 최소 두 번의 운동을 기록하세요.",injBtn:"🤕 부상 또는 복귀",injT:"부상",injQ:"어디가 아픈가요?",injP:"현재 상태는?",injNow:"지금 통증이 있습니다",injBack:"부상 후 복귀 중입니다",injD:"상세 (선택)",injS:"저장",injOff:"부상 해제",injOn:"맞춤 운동",recW:"권장 중량",recWh:"부상 없을 때 최고 중량 기준",useW:"이 중량 사용",notAff:"이 종목은 부상 부위를 쓰지 않습니다: 평소 중량.",injCare:"통증이 돌아오면 즉시 중단하고, 느리고 통제된 동작으로 하세요.",injRep:"무겁게보다 가볍게 10~12회를 목표로 하세요.",warm:"🔥 워밍업",warmS:"워밍업",warmH:"기록에 포함되지 않습니다",okW:"확인 ✓ · 워밍업",cMin:"시간 (분)",cSpd:"속도 (km/h)",cInc:"경사 (%)",okC:"확인 ✓ · 구간 완료",blocC:"구간",pauseB:"⏸ 운동 일시정지",resumeB:"▶ 운동 다시 시작",pausedT:"운동 일시정지됨",ongoingT:"운동 진행 중",tapBack:"눌러서 돌아가기",measT:"측정 방식",mW:"🏋️ 중량 × 횟수",mT:"⏱ 시간",mC:"🏃 유산소",measH:"이 종목을 측정하는 방식",tSec:"초",tHold:"버티기",holdGo:"▶ 버티기 시작",holdRun:"버티는 중",holdKeep:"자세를 유지하세요 💪",holdStop:"여기서 중단",holdDone:"완료 💪",holdOk:"✓ 완료",holdNo:"확인 ✓ 타이머 없이",heldT:"버틴 시간",tBest:"최고",newCat:"＋ 새 부위",newCatP:"부위 이름…",newCatOk:"만들기",tTot:"합계",cKm:"km",cSpdL:"km/h",cMinL:"분",cIncL:"% 경사",cLvlL:"단계",cMode:"기구",cSpeed:"속도와 시간으로 계산된 거리",cAvg:"평균 속도",catCh:"부위",catChH:"분류가 맞지 않으면 변경하세요",mTapis:"🏃 러닝머신",mVelo:"🚴 자전거",mRame:"🚣 로잉",mEllip:"⭕ 일립티컬",mOther:"기타",isCardio:"유산소 종목",dataT:"내 데이터",expB:"⬇️ 데이터 내보내기",impB:"⬆️ 파일 가져오기",dataH:"모든 데이터(프로필, 운동, 기록, 체중)를 파일로 저장합니다. 잘 보관하세요: 다른 휴대폰이나 브라우저 정리 후에도 복원할 수 있습니다.",impOk:"가져왔습니다 ✓",impKo:"읽을 수 없는 파일",impAsk:"현재 데이터를 이 파일로 모두 대체할까요?",yes:"네, 대체합니다",no:"취소",instT:"📱 휴대폰에 설치",instI:"아이폰: 공유 버튼 → “홈 화면에 추가”.",instA:"안드로이드: ⋮ 메뉴 → “앱 설치”."}};
-let S={lang:"fr",profile:null,rests:{},custom:[],tpl:[],hist:[],cats:{},modes:{},kinds:{},ucats:[],hidden:[],height:null,weights:[],miss:{}};
-try{S=Object.assign(S,JSON.parse(localStorage.getItem("gt2")||"{}"))}catch(e){}
-const save=()=>{try{localStorage.setItem("gt2",JSON.stringify(S))}catch(e){}};
-if(S.profile&&!S.profile.since)S.profile.since=S.hist.length?Math.min(...S.hist.map(h=>h.t)):Date.now();
+fr:{home:"Accueil",tpl:"Mes séances",prog:"Progrès",welcome:"Bienvenue 👋",profile:"Mon profil",welcomeH:"Crée ton profil, ça prend 10 secondes.",nick:"Ton pseudo",photoH:"Touche le cercle pour ajouter une photo",lets:"C’est parti",saveBtn:"Enregistrer",cancel:"Annuler",hello:"Salut",ready:"On s’entraîne aujourd’hui ?",create:"＋ Créer une séance",noTpl:"Aucune séance enregistrée pour l’instant. Crée ta première séance : ajoute tes exercices dans l’ordre, donne-lui un nom, et tu pourras la relancer en un tap.",relaunch:"Relancer une séance",exos:"exos",lastd:"dernière fois",tplEmpty:"Tes séances enregistrées apparaîtront ici. Termine une séance et donne-lui un nom pour la retrouver.",delC:"Confirmer ?",newW:"Nouvelle séance",cancelW:"Annuler la séance",cont:"← Continuer la séance",nameP:"Nom de la séance (ex. Pec-bras)",saveEnd:"Enregistrer la séance",endNo:"Terminer sans enregistrer",doneEnd:"Terminer la séance",savedT:"Séance enregistrée ✓",needName:"Donne un nom à ta séance",base:"Première séance enregistrée : c’est ta base de départ 💪",saveH:"Garde-la dans Mes séances pour la relancer en un tap.",noProg:"Fais ta première séance pour voir tes progrès ici.",back:"← Retour",search:"Nom de ton exercice…",cx:"＋ Créer",none:"Aucun exercice.",last:"Dernière fois",sets:"séries",first:"Première fois : tu fixes la barre",set:"Série",start:"OK ✓ · lancer le repos",fin:"Exercice terminé",empty:"Ajoute tes exercices dans l’ordre où tu les fais : écris simplement leur nom. Tu pourras tout préparer avant d’aller à la salle.",add:"＋ Ajouter un exercice",tap:"toucher pour ouvrir",nw:"Nouveau",best:"meilleure",bilan:"Bilan de la séance",cmp:"exos comparés",on:"sur",good:"Séance en progrès 🟢 Tu es plus fort que la dernière fois.",bad:"Séance en retrait 🔴 Pas grave, la prochaine sera meilleure.",flat:"Séance stable, tu tiens ton niveau.",same:"= pareil",rep:"rép",record:"Record !",restL:"Repos",next:"Ensuite : série",skip:"Passer le repos",time:"C’est l’heure !",go:"Je commence la série",rbs:"Repos entre les séries",custom:"perso",pickRest:"choisis ton temps de repos",pTot:"Force totale estimée",pTotH:"Estimation de ta charge max, tous exercices cumulés, vs la séance précédente",mine:"Mes exercices",mineH:"🏆 = record battu à ta dernière séance",fe:"Force estimée",dist:"Distance",vol:"Volume par semaine (kg soulevés)",volH:"Vert = plus que la semaine d’avant, rouge = moins.",recs:"Records récents",norec:"Pas encore de record, ça arrive 💪",loc:"fr-FR",myPR:"Mes PR",prNone:"Pas encore de séance avec cet exercice.",other:"Autre exercice…",mytpl:"Mes modèles",rerun:"Relancer cette séance",tv:"Volume total",startW:"▶ Commencer une séance",savedW:"Séances enregistrées",renB:"Renommer",renT:"Nouveau nom de la séance",editW:"✏️ Modifier mes séances",editH:"Touche une séance pour ajouter, retirer ou réordonner ses exercices, puis sauvegarde.",typeHint:"Écris le nom de ton exercice, comme tu le connais. Tu choisiras ensuite la partie du corps.",which:"Quelle partie du corps ?",dur:"Durée de la séance",moveD:"Changer la date de la séance",weight:"Poids",wSetup:"Pour commencer, indique ta taille et ton poids.",wH:"Taille (cm)",wK:"Poids (kg)",wGo:"Commencer",wBmi:"IMC",wNorm:"Poids normal pour ta taille",wIn:"Tu es dans la zone normale ✓",wAbove:"au-dessus de la zone normale",wBelow:"en dessous de la zone normale",wNote:"L’IMC est indicatif : il ne distingue pas le muscle de la graisse.",wAdd:"Ajouter une pesée",wAddB:"Ajouter",wCurve:"Évolution du poids",wNone:"Ajoute d’autres pesées pour voir ta courbe.",wFrom:"depuis le",wHist:"Historique des pesées",wEditH:"Taille",wAll:"Tout",wBad:"Entre une taille (100–250 cm) et un poids valides.",rUnder:"Sous-poids",rNormal:"Poids normal",rOver:"Surpoids",rObese1:"Obésité modérée",rObese2:"Obésité sévère",rateQ:"Comment était ta séance ?",rl1:"Très mauvaise",rl2:"Mauvaise",rl3:"Moyenne",rl4:"Bonne",rl5:"Super bonne",rateWhy:"Pourquoi ? (optionnel) ex. bien dormi, fatigué, bench au top…",lastPerf:"Dernière perf",missT:"Pas de séance ce jour-là",missQ:"Pourquoi pas de séance ?",missD:"Détail (optionnel)",missS:"Enregistrer la raison",missUp:"Modifier la raison",missEdit:"Touche une autre raison pour la changer :",missC:"Effacer la raison",lgG:"Séance",lgR:"Manquée",lgB:"Repos",addN:"Ajouter une note",editN:"Modifier la note",restSet:"🛌 Marquer comme jour de repos",restOn:"🛌 Jour de repos",futureT:"Jour à venir",futureH:"Tu peux déjà le prévoir comme jour de repos.",todayT:"Aujourd’hui",planned:"Séance prévue",doneAdd:"✓ Ma séance est prête",addedT:"ajouté",tapLog:"toucher pour noter tes séries",planS:"séries prévues",startLog:"Commencer à noter",readyH:"Ajoute tous tes exercices maintenant, dans l’ordre. À la salle, tu n’auras plus qu’à noter tes séries.",beginW:"▶ Commencer la séance",resumeW:"▶ Reprendre",saveLater:"💾 Sauvegarder pour plus tard",saveLaterH:"Enregistre la séance sans la commencer. Tu la relanceras depuis l’accueil une fois à la salle.",nextEx:"Exercice terminé →",prepT:"Séance prête",prepH:"Touche « Commencer la séance » quand tu y es : le chrono démarre et tu enchaînes les exercices dans l’ordre.",tapOpen:"toucher pour ouvrir",delW:"🗑 Supprimer la séance",delQ:"Supprimer cette séance ? C’est définitif.",delY:"Oui, supprimer",delN:"Non, garder",pickEx:"Choisis un exercice",advT:"💡 Conseils",advFew:"Enregistre au moins deux séances pour des conseils précis.",injBtn:"🤕 Blessure ou reprise",injT:"Blessure",injQ:"Où as-tu mal ?",injP:"Où en es-tu ?",injNow:"J’ai mal en ce moment",injBack:"Je reprends après une blessure",injD:"Détail (optionnel)",injS:"Enregistrer",injOff:"Retirer la blessure",injOn:"Séance adaptée",recW:"Charge conseillée",recWh:"de ta meilleure charge sans blessure",useW:"Utiliser cette charge",notAff:"Cet exercice ne sollicite pas la zone blessée : charge normale.",injCare:"Arrête net si la douleur revient, et préfère des reps lentes et contrôlées.",injRep:"Vise 10 à 12 reps faciles plutôt que lourd.",warm:"🔥 Échauffement",warmS:"échauff.",warmH:"Ne compte pas dans tes stats",okW:"OK ✓ · échauffement",cMin:"Durée (min)",cSpd:"Vitesse (km/h)",cInc:"Inclinaison (%)",okC:"OK ✓ · bloc terminé",blocC:"Bloc",pauseB:"⏸ Mettre en pause",resumeB:"▶ Reprendre la séance",pausedT:"Séance en pause",ongoingT:"Séance en cours",tapBack:"toucher pour y revenir",measT:"Mesure",mW:"🏋️ Charge × reps",mT:"⏱ Temps",mC:"🏃 Cardio",measH:"Comment cet exercice se mesure",tSec:"secondes",tHold:"Maintien",holdGo:"▶ Lancer le maintien",holdRun:"Maintien en cours",holdKeep:"Tiens la position 💪",holdStop:"J’arrête maintenant",holdDone:"Terminé 💪",holdOk:"✓ C’est fait",holdNo:"OK ✓ sans chrono",heldT:"Maintien tenu",tBest:"meilleur",newCat:"＋ Nouvelle catégorie",newCatP:"Nom de la catégorie…",newCatOk:"Créer",tTot:"total",cKm:"km",cSpdL:"km/h",cMinL:"min",cIncL:"% pente",cLvlL:"niveau",cMode:"Machine",cSpeed:"Distance calculée depuis la vitesse et la durée",cAvg:"Vitesse moyenne",catCh:"Catégorie",catChH:"Change-la si l’exercice est mal classé",mTapis:"🏃 Tapis",mVelo:"🚴 Vélo",mRame:"🚣 Rameur",mEllip:"⭕ Elliptique",mOther:"Autre",isCardio:"Exercice cardio",dataT:"Mes données",expB:"⬇️ Exporter mes données",impB:"⬆️ Importer un fichier",dataH:"Sauvegarde tout (profil, séances, historique, poids) dans un fichier. Garde-le : il te permet de retrouver tes données sur un autre téléphone ou après un nettoyage du navigateur.",impOk:"Données importées ✓",impKo:"Fichier illisible",impAsk:"Remplacer toutes tes données actuelles par ce fichier ?",yes:"Oui, remplacer",no:"Annuler",instT:"📱 Installer sur ton téléphone",instI:"iPhone : bouton Partager, puis « Sur l’écran d’accueil ».",instA:"Android : menu ⋮, puis « Installer l’application ».",setT:"Paramètres",close:"Fermer",setLang:"Langue",setTheme:"Apparence",thLight:"Clair",thDark:"Sombre",thSys:"Système",setProf:"Profil",profActive:"Profil actif",profEdit:"Modifier",profSwitch:"Changer de profil",profCreate:"Créer un profil",profNew:"Profil créé",wkPrev:"Semaine précédente",wkThis:"Cette semaine",wkNone:"Aucune séance cette semaine",wkNoRef:"Pas de semaine de référence",nSess:"séances cette semaine",nSess1:"séance cette semaine",noteT:"Note de séance",valid:"Valider la série",lastS:"Dernière séance",setXY:"Série %1 sur %2",restPlan:"Repos prévu",opts:"Options de l’exercice"},
+en:{home:"Home",tpl:"My workouts",prog:"Progress",welcome:"Welcome 👋",profile:"My profile",welcomeH:"Create your profile, it takes 10 seconds.",nick:"Your nickname",photoH:"Tap the circle to add a photo",lets:"Let’s go",saveBtn:"Save",cancel:"Cancel",hello:"Hi",ready:"Training today?",create:"＋ Create a workout",noTpl:"No saved workout yet. Create your first one: add your exercises in order, give it a name, and you can restart it in one tap.",relaunch:"Restart a workout",exos:"exercises",lastd:"last time",tplEmpty:"Your saved workouts will show up here. Finish a workout and name it to find it again.",delC:"Confirm?",newW:"New workout",cancelW:"Cancel workout",cont:"← Keep going",nameP:"Workout name (e.g. Chest & arms)",saveEnd:"Save workout",endNo:"Finish without saving",doneEnd:"Finish workout",savedT:"Workout saved ✓",needName:"Give your workout a name",base:"First workout logged: this is your starting point 💪",saveH:"Keep it in My workouts to restart it in one tap.",noProg:"Do your first workout to see your progress here.",back:"← Back",search:"Your exercise name…",cx:"＋ Create",none:"No exercise.",last:"Last time",sets:"sets",first:"First time: you set the bar",set:"Set",start:"OK ✓ · start rest",fin:"Exercise done",empty:"Add your exercises in the order you do them: just type their name. You can prepare everything before going to the gym.",add:"＋ Add an exercise",tap:"tap to open",nw:"New",best:"best",bilan:"Workout summary",cmp:"exercises compared",on:"out of",good:"Progress today 🟢 You’re stronger than last time.",bad:"Down today 🔴 No worries, the next one will be better.",flat:"Steady session, you’re holding your level.",same:"= same",rep:"rep",record:"Record!",restL:"Rest",next:"Next: set",skip:"Skip rest",time:"Time’s up!",go:"Start set",rbs:"Rest between sets",custom:"custom",pickRest:"pick your rest time",pTot:"Estimated total strength",pTotH:"Estimate of your max load, all exercises combined, vs the previous workout",mine:"My exercises",mineH:"🏆 = personal record beaten in your last workout",fe:"Est. strength",dist:"Distance",vol:"Weekly volume (kg lifted)",volH:"Green = more than the week before, red = less.",recs:"Recent records",norec:"No record yet, it’s coming 💪",loc:"en-US",myPR:"My PRs",prNone:"No workout logged with this exercise yet.",other:"Other exercise…",mytpl:"My templates",rerun:"Restart this workout",tv:"Total volume",startW:"▶ Start a workout",savedW:"Saved workouts",renB:"Rename",renT:"New workout name",editW:"✏️ Edit my workouts",editH:"Tap a workout to add, remove or reorder its exercises, then save.",typeHint:"Type your exercise name the way you know it. You’ll then pick the body part.",which:"Which body part?",dur:"Workout duration",moveD:"Change workout date",weight:"Weight",wSetup:"To start, enter your height and weight.",wH:"Height (cm)",wK:"Weight (kg)",wGo:"Start",wBmi:"BMI",wNorm:"Normal weight for your height",wIn:"You’re in the normal range ✓",wAbove:"above the normal range",wBelow:"below the normal range",wNote:"BMI is only indicative: it can’t tell muscle from fat.",wAdd:"Add a weigh-in",wAddB:"Add",wCurve:"Weight over time",wNone:"Add more weigh-ins to see your curve.",wFrom:"since",wHist:"Weigh-in history",wEditH:"Height",wAll:"All",wBad:"Enter a valid height (100–250 cm) and weight.",rUnder:"Underweight",rNormal:"Normal weight",rOver:"Overweight",rObese1:"Moderate obesity",rObese2:"Severe obesity",rateQ:"How was your workout?",rl1:"Terrible",rl2:"Bad",rl3:"Okay",rl4:"Good",rl5:"Great",rateWhy:"Why? (optional) e.g. slept well, tired, bench felt great…",lastPerf:"Last performance",missT:"No workout that day",missQ:"Why no workout?",missD:"Details (optional)",missS:"Save the reason",missUp:"Update the reason",missEdit:"Tap another reason to change it:",missC:"Clear reason",lgG:"Workout",lgR:"Missed",lgB:"Rest",addN:"Add a note",editN:"Edit note",restSet:"🛌 Mark as rest day",restOn:"🛌 Rest day",futureT:"Upcoming day",futureH:"You can already plan it as a rest day.",todayT:"Today",planned:"Planned workout",doneAdd:"✓ My workout is ready",addedT:"added",tapLog:"tap to log your sets",planS:"planned sets",startLog:"Start logging",readyH:"Add all your exercises now, in order. At the gym you’ll only have to log your sets.",beginW:"▶ Start the workout",resumeW:"▶ Resume",saveLater:"💾 Save for later",saveLaterH:"Saves the workout without starting it. Launch it from Home once you are at the gym.",nextEx:"Exercise done →",prepT:"Workout ready",prepH:"Tap “Start the workout” when you’re there: the timer starts and you go through the exercises in order.",tapOpen:"tap to open",delW:"🗑 Delete this workout",delQ:"Delete this workout? This can’t be undone.",delY:"Yes, delete",delN:"No, keep it",pickEx:"Pick an exercise",advT:"💡 Tips",advFew:"Log at least two workouts for precise tips.",injBtn:"🤕 Injury or comeback",injT:"Injury",injQ:"Where does it hurt?",injP:"Where are you at?",injNow:"It hurts right now",injBack:"Coming back from an injury",injD:"Details (optional)",injS:"Save",injOff:"Remove injury",injOn:"Adapted workout",recW:"Suggested load",recWh:"of your best injury-free load",useW:"Use this load",notAff:"This exercise doesn’t use the injured area: normal load.",injCare:"Stop at once if the pain comes back, and keep the reps slow and controlled.",injRep:"Aim for an easy 10 to 12 reps rather than heavy.",warm:"🔥 Warm-up",warmS:"warm-up",warmH:"Doesn’t count in your stats",okW:"OK ✓ · warm-up",cMin:"Duration (min)",cSpd:"Speed (km/h)",cInc:"Incline (%)",okC:"OK ✓ · block done",blocC:"Block",pauseB:"⏸ Pause workout",resumeB:"▶ Resume workout",pausedT:"Workout paused",ongoingT:"Workout in progress",tapBack:"tap to go back to it",measT:"Measure",mW:"🏋️ Weight × reps",mT:"⏱ Time",mC:"🏃 Cardio",measH:"How this exercise is measured",tSec:"seconds",tHold:"Hold",holdGo:"▶ Start the hold",holdRun:"Hold in progress",holdKeep:"Keep the position 💪",holdStop:"I stop now",holdDone:"Done 💪",holdOk:"✓ Done",holdNo:"OK ✓ no timer",heldT:"Hold completed",tBest:"best",newCat:"＋ New category",newCatP:"Category name…",newCatOk:"Create",tTot:"total",cKm:"km",cSpdL:"km/h",cMinL:"min",cIncL:"% incline",cLvlL:"level",cMode:"Machine",cSpeed:"Distance from speed and duration",cAvg:"Avg speed",catCh:"Category",catChH:"Change it if the exercise is in the wrong one",mTapis:"🏃 Treadmill",mVelo:"🚴 Bike",mRame:"🚣 Rower",mEllip:"⭕ Elliptical",mOther:"Other",isCardio:"Cardio exercise",dataT:"My data",expB:"⬇️ Export my data",impB:"⬆️ Import a file",dataH:"Saves everything (profile, workouts, history, weight) to a file. Keep it: it lets you restore your data on another phone or after clearing your browser.",impOk:"Data imported ✓",impKo:"Unreadable file",impAsk:"Replace all your current data with this file?",yes:"Yes, replace",no:"Cancel",instT:"📱 Install on your phone",instI:"iPhone: Share button, then “Add to Home Screen”.",instA:"Android: ⋮ menu, then “Install app”.",setT:"Settings",close:"Close",setLang:"Language",setTheme:"Appearance",thLight:"Light",thDark:"Dark",thSys:"System",setProf:"Profile",profActive:"Active profile",profEdit:"Edit",profSwitch:"Switch profile",profCreate:"Create a profile",profNew:"Profile created",wkPrev:"Previous week",wkThis:"This week",wkNone:"No workout this week",wkNoRef:"No reference week",nSess:"workouts this week",nSess1:"workout this week",noteT:"Workout note",valid:"Log the set",lastS:"Last workout",setXY:"Set %1 of %2",restPlan:"Planned rest",opts:"Exercise options"},
+ko:{home:"홈",tpl:"캘린더",prog:"기록",welcome:"환영합니다 👋",profile:"내 프로필",welcomeH:"프로필을 만들어 주세요. 10초면 됩니다.",nick:"닉네임",photoH:"원을 눌러 사진을 추가하세요",lets:"시작하기",saveBtn:"저장",cancel:"취소",hello:"안녕하세요",ready:"오늘 운동하시나요?",create:"＋ 운동 만들기",noTpl:"저장된 운동이 아직 없습니다. 첫 운동을 만들어 보세요: 종목을 순서대로 추가하고 이름을 붙이면 다음부터 한 번에 시작할 수 있습니다.",relaunch:"운동 다시 시작",exos:"종목",lastd:"최근",tplEmpty:"저장한 운동이 여기에 표시됩니다. 운동을 마치고 이름을 붙여 보세요.",delC:"삭제할까요?",newW:"새 운동",cancelW:"운동 취소",cont:"← 운동 계속하기",nameP:"운동 이름 (예: 가슴·팔)",saveEnd:"운동 저장",endNo:"저장하지 않고 종료",doneEnd:"운동 종료",savedT:"저장했습니다 ✓",needName:"운동 이름을 입력하세요",base:"첫 운동 기록 완료: 여기가 출발점입니다 💪",saveH:"내 운동에 저장하면 다음부터 한 번에 시작할 수 있습니다.",noProg:"첫 운동을 마치면 여기에 기록이 표시됩니다.",back:"← 뒤로",search:"종목 이름 입력…",cx:"＋ 만들기",none:"종목이 없습니다.",last:"지난 기록",sets:"세트",first:"첫 기록: 기준을 만들어 보세요",set:"세트",start:"확인 ✓ · 휴식 시작",fin:"종목 완료",empty:"하는 순서대로 종목을 추가하세요. 이름만 입력하면 됩니다. 헬스장에 가기 전에 미리 준비할 수 있습니다.",add:"＋ 종목 추가",tap:"눌러서 세트 기록",nw:"신규",best:"최고",bilan:"운동 요약",cmp:"개 종목 비교",on:"/",good:"오늘은 성장 🟢 지난번보다 강해졌습니다.",bad:"오늘은 하락 🔴 괜찮습니다, 다음이 더 좋을 거예요.",flat:"안정적인 운동, 수준을 유지했습니다.",same:"= 동일",rep:"회",record:"신기록!",restL:"휴식",next:"다음: 세트",skip:"휴식 건너뛰기",time:"시간이 됐습니다!",go:"세트 시작",rbs:"세트 사이 휴식",custom:"사용자 설정",pickRest:"휴식 시간을 선택하세요",pTot:"총 추정 근력",pTotH:"전 종목 합산 최대 중량 추정치, 지난 운동 대비",mine:"내 종목",mineH:"🏆 = 지난 운동에서 개인 기록 경신",fe:"추정 근력",dist:"거리",vol:"주간 볼륨 (든 무게)",volH:"초록 = 지난주보다 많음, 빨강 = 적음.",recs:"최근 기록",norec:"아직 기록이 없습니다. 곧 나옵니다 💪",loc:"ko-KR",myPR:"내 최고 기록",prNone:"이 종목의 운동 기록이 아직 없습니다.",other:"다른 종목…",mytpl:"내 템플릿",rerun:"이 운동 다시 하기",tv:"총 볼륨",startW:"▶ 운동 시작",savedW:"저장된 운동",renB:"이름 변경",renT:"새 운동 이름",editW:"✏️ 내 운동 수정",editH:"운동을 눌러 종목을 추가·삭제·정렬한 뒤 저장하세요.",typeHint:"알고 있는 이름 그대로 입력하세요. 다음 단계에서 부위를 고릅니다.",which:"어느 부위인가요?",dur:"운동 시간",moveD:"운동 날짜 변경",weight:"체중",wSetup:"시작하려면 키와 체중을 입력하세요.",wH:"키 (cm)",wK:"체중 (kg)",wGo:"시작",wBmi:"BMI",wNorm:"키에 맞는 정상 체중",wIn:"정상 범위입니다 ✓",wAbove:"정상 범위보다 많음",wBelow:"정상 범위보다 적음",wNote:"BMI는 참고용입니다. 근육과 지방을 구분하지 못합니다.",wAdd:"체중 추가",wAddB:"추가",wCurve:"체중 변화",wNone:"기록을 더 추가하면 그래프가 표시됩니다.",wFrom:"이후",wHist:"측정 기록",wEditH:"키",wAll:"전체",wBad:"올바른 키(100–250 cm)와 체중을 입력하세요.",rUnder:"저체중",rNormal:"정상 체중",rOver:"과체중",rObese1:"비만",rObese2:"고도비만",rateQ:"오늘 운동은 어땠나요?",rl1:"매우 나쁨",rl2:"나쁨",rl3:"보통",rl4:"좋음",rl5:"매우 좋음",rateWhy:"이유는? (선택) 예: 잘 잤다, 피곤했다, 벤치 컨디션 최고…",lastPerf:"지난 기록",missT:"이 날은 운동 없음",missQ:"운동하지 않은 이유는?",missD:"상세 (선택)",missS:"이유 저장",missUp:"이유 수정",missEdit:"다른 이유를 눌러 변경하세요:",it:"항목",missC:"이유 삭제",lgG:"운동",lgR:"미실시",lgB:"휴식",addN:"메모 추가",editN:"메모 수정",restSet:"🛌 휴식일로 표시",restOn:"🛌 휴식일",futureT:"예정일",futureH:"미리 휴식일로 정해둘 수 있습니다.",todayT:"오늘",planned:"예정된 운동",doneAdd:"✓ 운동 준비 완료",addedT:"추가됨",tapLog:"눌러서 세트 기록",planS:"예정 세트",startLog:"기록 시작",readyH:"지금 모든 종목을 순서대로 추가하세요. 헬스장에서는 세트만 기록하면 됩니다.",beginW:"▶ 운동 시작하기",resumeW:"▶ 이어서",saveLater:"💾 나중을 위해 저장",saveLaterH:"시작하지 않고 저장합니다. 헬스장에 도착하면 홈에서 실행하세요.",nextEx:"종목 완료 →",prepT:"운동 준비 완료",prepH:"도착하면 “운동 시작하기”를 누르세요. 타이머가 시작되고 순서대로 진행됩니다.",tapOpen:"눌러서 열기",delW:"🗑 이 운동 삭제",delQ:"이 운동을 삭제할까요? 되돌릴 수 없습니다.",delY:"네, 삭제",delN:"아니요, 유지",pickEx:"종목 선택",advT:"💡 조언",advFew:"정확한 조언을 위해 최소 두 번의 운동을 기록하세요.",injBtn:"🤕 부상 또는 복귀",injT:"부상",injQ:"어디가 아픈가요?",injP:"현재 상태는?",injNow:"지금 통증이 있습니다",injBack:"부상 후 복귀 중입니다",injD:"상세 (선택)",injS:"저장",injOff:"부상 해제",injOn:"맞춤 운동",recW:"권장 중량",recWh:"부상 없을 때 최고 중량 기준",useW:"이 중량 사용",notAff:"이 종목은 부상 부위를 쓰지 않습니다: 평소 중량.",injCare:"통증이 돌아오면 즉시 중단하고, 느리고 통제된 동작으로 하세요.",injRep:"무겁게보다 가볍게 10~12회를 목표로 하세요.",warm:"🔥 워밍업",warmS:"워밍업",warmH:"기록에 포함되지 않습니다",okW:"확인 ✓ · 워밍업",cMin:"시간 (분)",cSpd:"속도 (km/h)",cInc:"경사 (%)",okC:"확인 ✓ · 구간 완료",blocC:"구간",pauseB:"⏸ 운동 일시정지",resumeB:"▶ 운동 다시 시작",pausedT:"운동 일시정지됨",ongoingT:"운동 진행 중",tapBack:"눌러서 돌아가기",measT:"측정 방식",mW:"🏋️ 중량 × 횟수",mT:"⏱ 시간",mC:"🏃 유산소",measH:"이 종목을 측정하는 방식",tSec:"초",tHold:"버티기",holdGo:"▶ 버티기 시작",holdRun:"버티는 중",holdKeep:"자세를 유지하세요 💪",holdStop:"여기서 중단",holdDone:"완료 💪",holdOk:"✓ 완료",holdNo:"확인 ✓ 타이머 없이",heldT:"버틴 시간",tBest:"최고",newCat:"＋ 새 부위",newCatP:"부위 이름…",newCatOk:"만들기",tTot:"합계",cKm:"km",cSpdL:"km/h",cMinL:"분",cIncL:"% 경사",cLvlL:"단계",cMode:"기구",cSpeed:"속도와 시간으로 계산된 거리",cAvg:"평균 속도",catCh:"부위",catChH:"분류가 맞지 않으면 변경하세요",mTapis:"🏃 러닝머신",mVelo:"🚴 자전거",mRame:"🚣 로잉",mEllip:"⭕ 일립티컬",mOther:"기타",isCardio:"유산소 종목",dataT:"내 데이터",expB:"⬇️ 데이터 내보내기",impB:"⬆️ 파일 가져오기",dataH:"모든 데이터(프로필, 운동, 기록, 체중)를 파일로 저장합니다. 잘 보관하세요: 다른 휴대폰이나 브라우저 정리 후에도 복원할 수 있습니다.",impOk:"가져왔습니다 ✓",impKo:"읽을 수 없는 파일",impAsk:"현재 데이터를 이 파일로 모두 대체할까요?",yes:"네, 대체합니다",no:"취소",instT:"📱 휴대폰에 설치",instI:"아이폰: 공유 버튼 → “홈 화면에 추가”.",instA:"안드로이드: ⋮ 메뉴 → “앱 설치”.",setT:"설정",close:"닫기",setLang:"언어",setTheme:"테마",thLight:"밝게",thDark:"어둡게",thSys:"시스템",setProf:"프로필",profActive:"현재 프로필",profEdit:"수정",profSwitch:"프로필 전환",profCreate:"프로필 만들기",profNew:"프로필 생성됨",wkPrev:"지난주",wkThis:"이번 주",wkNone:"이번 주 운동 없음",wkNoRef:"비교할 지난주 기록 없음",nSess:"회 운동 (이번 주)",nSess1:"회 운동 (이번 주)",noteT:"운동 메모",valid:"세트 기록",lastS:"지난 운동",setXY:"%2세트 중 %1",restPlan:"예정 휴식",opts:"종목 설정"}};
+const APPK="gt_app",PLK="gt_profiles",dkey=id=>"gt2_"+id;
+let APP={lang:"fr",theme:"system"};
+try{APP=Object.assign(APP,JSON.parse(localStorage.getItem(APPK)||"{}")||{})}catch(e){}
+const saveApp=()=>{try{localStorage.setItem(APPK,JSON.stringify(APP))}catch(e){}};
+let PL={active:null,list:[]};
+try{PL=Object.assign(PL,JSON.parse(localStorage.getItem(PLK)||"{}")||{})}catch(e){}
+const savePL=()=>{try{localStorage.setItem(PLK,JSON.stringify(PL))}catch(e){}};
+// migration unique de l'ancien stockage mono-profil, rejouable sans doublon
+(function(){
+  if(PL.list&&PL.list.length&&PL.active)return;
+  let old=null;try{old=JSON.parse(localStorage.getItem("gt2")||"null")}catch(e){}
+  const id="p1";
+  PL.list=[{id:id,name:(old&&old.profile&&old.profile.name)||"",photo:(old&&old.profile&&old.profile.photo)||null}];
+  PL.active=id;savePL();
+  if(old){
+    if(!localStorage.getItem(dkey(id))){try{localStorage.setItem(dkey(id),JSON.stringify(old))}catch(e){}}
+    if(old.lang&&!localStorage.getItem(APPK)){APP.lang=old.lang;saveApp()}
+  }
+})();
+const BLANK=()=>({lang:APP.lang,profile:null,rests:{},custom:[],tpl:[],hist:[],cats:{},modes:{},kinds:{},ucats:[],hidden:[],height:null,weights:[],miss:{},cur:null});
+let S=BLANK();
+function loadS(){
+  let d={};try{d=JSON.parse(localStorage.getItem(dkey(PL.active))||"{}")||{}}catch(e){}
+  S=Object.assign(BLANK(),d);S.lang=APP.lang;
+  if(S.profile&&!S.profile.since)S.profile.since=S.hist.length?Math.min(...S.hist.map(h=>h.t)):Date.now();
+  S.cats=S.cats||{};S.modes=S.modes||{};S.kinds=S.kinds||{};S.ucats=S.ucats||[];S.hidden=S.hidden||[];S.weights=S.weights||[];S.miss=S.miss||{};
+}
+loadS();
+const save=()=>{try{localStorage.setItem(dkey(PL.active),JSON.stringify(S))}catch(e){}
+  const me=PL.list.find(x=>x.id==PL.active);
+  if(me&&S.profile&&(me.name!=S.profile.name||me.photo!=S.profile.photo)){me.name=S.profile.name;me.photo=S.profile.photo;savePL()}};
 const t=k=>T[S.lang][k];
 const PRESET=[["Abdos à la poulie","Cable crunch",90,"abs"],["Barre au front","Skull crusher",90,"triceps"],["Biceps curl haltères","Dumbbell biceps curl",90,"biceps"],["Biceps curl à la poulie","Cable biceps curl",90,"biceps"],["Crunch","Crunch",60,"abs"],["Curl barre EZ","EZ-bar curl",90,"biceps"],["Curl marteau","Hammer curl",90,"biceps"],["Curl au pupitre","Preacher curl",90,"biceps"],["Développé couché","Bench press",180,"chest"],["Développé couché incliné","Incline bench press",150,"chest"],["Développé incliné haltères","Incline dumbbell press",150,"chest"],["Développé haltères","Dumbbell press",150,"chest"],["Développé militaire","Overhead press",150,"shoulders"],["Dips","Dips",120,"triceps"],["Élévations frontales","Front raise",75,"shoulders"],["Élévations latérales","Lateral raise",75,"shoulders"],["Extension triceps poulie","Triceps pushdown",90,"triceps"],["Fentes","Lunges",120,"legs"],["Hip thrust","Hip thrust",150,"glutes"],["Leg curl","Leg curl",90,"legs"],["Leg extension","Leg extension",90,"legs"],["Mollets debout","Standing calf raise",75,"calves"],["Oiseau","Rear delt fly",75,"shoulders"],["Pec fly","Pec fly",90,"chest"],["Pompes","Push-ups",90,"chest"],["Presse à cuisses","Leg press",150,"legs"],["Pull-over","Pullover",90,"back"],["Rowing barre","Barbell row",150,"back"],["Rowing haltère","Dumbbell row",120,"back"],["Rowing poulie","Cable row",120,"back"],["Soulevé de terre","Deadlift",210,"back"],["Soulevé de terre roumain","Romanian deadlift",180,"legs"],["Squat","Squat",180,"legs"],["Squat bulgare","Bulgarian split squat",150,"legs"],["Tirage horizontal","Seated row machine",120,"back"],["Tirage vertical","Lat pulldown",120,"back"],["Tractions","Pull-ups",150,"back"],["Upper pec à la poulie","Upper chest cable fly",90,"chest"]];
 const LIB=[];
-S.custom.forEach(x=>LIB.push(x));
 const BCATS=["chest","back","shoulders","biceps","triceps","forearms","abs","legs","glutes","calves","cardio","full","other"];
 const CATS=BCATS;
 const allCats=()=>BCATS.concat((S.ucats||[]).map(u=>"u:"+u));
@@ -188,9 +274,13 @@ const li=()=>S.lang=="fr"?0:1;
 const catL=c=>c.slice(0,2)=="u:"?c.slice(2):(CATN[c]?(CATN[c][S.lang=="ko"?2:li()]||CATN[c][1]):c);
 const defRest=n=>{const x=LIB.find(y=>y[0]==n);return x?CATREST[catOf(x)]:120};
 function ensure(n){if((S.hidden||[]).includes(n))return null;let x=LIB.find(y=>y[0]==n);if(!x){const pz=PRESET.find(y=>y[0]==n);x=pz?pz.slice():[n,n,120,"other"];LIB.push(x);S.custom.push(x)}return x}
-S.hist.forEach(h=>Object.keys(h.ex).forEach(ensure));S.tpl.forEach(x=>x.exs.forEach(ensure));
-S.cats=S.cats||{};S.modes=S.modes||{};S.kinds=S.kinds||{};S.ucats=S.ucats||[];S.hidden=S.hidden||[];
-LIB.forEach(x=>{if(S.rests[x[0]])x[2]=S.rests[x[0]];if(S.cats[x[0]])x[3]=S.cats[x[0]]});
+function initLib(){
+  LIB.length=0;
+  (S.custom||[]).forEach(x=>LIB.push(x));
+  S.hist.forEach(h=>Object.keys(h.ex).forEach(ensure));S.tpl.forEach(x=>x.exs.forEach(ensure));
+  LIB.forEach(x=>{if(S.rests[x[0]])x[2]=S.rests[x[0]];if(S.cats[x[0]])x[3]=S.cats[x[0]]});
+}
+
 const fmtD=ms=>{const mi=Math.round(ms/60000);if(mi<1)return "&lt; 1 min";const h=Math.floor(mi/60);return (h?h+" h "+String(mi%60).padStart(2,"0"):mi)+" min"};
 const isoD=ts=>{const d=new Date(ts),z=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+z(d.getMonth()+1)+"-"+z(d.getDate())};
 const EMO=["😫","🙁","😐","🙂","🤩"];
@@ -199,13 +289,14 @@ const fresh={};
 const nm=n=>{const x=LIB.find(y=>y[0]==n);return x?(S.lang=="fr"?x[0]:x[1]):n};
 const restOf=n=>{const x=LIB.find(y=>y[0]==n);return x?x[2]:120};
 
-let W=null,cI=-1,startPick=false,editPick=false,renId=null,renVal="",wRange=180,hEdit=false,mR="",mN="",nEd=null,nR=0,nT="",delTs=null,warm=false,held=false,qF=false,ncOpen=false,ncVal="",catOpen=false,pendLib=null,injOpen=false,iP="",iF="now",iN="",calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay=null,prSel="Développé couché",picking=false,q="",draft={kg:20,reps:10},closed=false,tabK="home",editP=false,pd={name:"",photo:null},nameIn="",pend=null,ac=null,rs=null,ti=null,tt=null;
+let W=null,cI=-1,startPick=false,editPick=false,renId=null,renVal="",wRange=180,hEdit=false,mR="",mN="",nEd=null,nR=0,nT="",delTs=null,exOpts=false,wkOff=0,setOpen=false,newProf=false,npVal="",warm=false,held=false,qF=false,ncOpen=false,ncVal="",catOpen=false,pendLib=null,injOpen=false,iP="",iF="now",iN="",calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay=null,prSel="Développé couché",picking=false,q="",draft={kg:20,reps:10},closed=false,tabK="home",editP=false,pd={name:"",photo:null},nameIn="",pend=null,ac=null,rs=null,ti=null,tt=null;
 const $=id=>document.getElementById(id);
 const f=x=>x.toLocaleString(t("loc"),{maximumFractionDigits:1});
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
 const e1=s=>s.kg*(1+s.reps/30);
 const real=a=>(a||[]).filter(x=>!x.w&&!x.c&&!x.tm);
-const kindOf=n=>S.kinds[n]||(catOf(LIB.find(y=>y[0]==n))=="cardio"?"c":"w");
+function inferKind(n){for(let i=S.hist.length-1;i>=0;i--){const a=S.hist[i].ex[n];if(a&&a.length){if(a.some(x=>x.c))return "c";if(a.some(x=>x.tm))return "t";return "w"}}return "w"}
+const kindOf=n=>S.kinds[n]||(catOf(LIB.find(y=>y[0]==n))=="cardio"?"c":inferKind(n));
 const isC=n=>kindOf(n)=="c";
 const isT=n=>kindOf(n)=="t";
 const KINDS=[["w","mW"],["t","mT"],["c","mC"]];
@@ -237,7 +328,7 @@ const tOf=a=>(a||[]).filter(x=>x.tm&&!x.w).reduce((m,x)=>Math.max(m,x.tm),0);
 const cOf=a=>(a||[]).filter(x=>x.c).reduce((m,x)=>m+dist(x),0);
 const mval=(n,a)=>isT(n)?tOf(a):isC(n)?cOf(a):best1(a);
 const mUnit=n=>isT(n)?"":isC(n)?" km":" kg";
-const mFmt=(n,v)=>isT(n)?fmtT(v):f(Math.round(v*10)/10)+mUnit(n);
+const mFmt=(n,v)=>!isFinite(v)||!v?"—":(isT(n)?fmtT(v):f(Math.round(v*10)/10)+mUnit(n));
 const bestSet=a=>real(a).reduce((m,x)=>!m||e1(x)>e1(m)?x:m,null);
 const pct=(a,b)=>b?(a-b)/b*100:0;
 const cl=p=>p>0.05?"up":p<-0.05?"dn":"eq";
@@ -261,12 +352,56 @@ function av(p,sz,big){
   if(p.photo)return '<img class="av'+(big?' big':'')+'" src="'+p.photo+'" alt="">';
   const c=(p.name||"").trim();return '<span class="av'+(big?' big':'')+'">'+(c?esc(c[0].toUpperCase()):"🙂")+'</span>';
 }
+function applyTheme(){
+  const th=APP.theme=="dark"||APP.theme=="light"?APP.theme:"";
+  document.documentElement.setAttribute("data-theme",th);
+  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content","#111113");
+}
+function setTheme(x){APP.theme=x;saveApp();applyTheme();render();drawSet()}
+function openSet(){setOpen=true;drawSet()}
+function closeSet(){setOpen=false;newProf=false;drawSet()}
+function switchProfile(id){
+  if(id==PL.active)return closeSet();
+  save();
+  rStop();W=null;cI=-1;closed=false;picking=false;startPick=false;editPick=false;renId=null;tabK="home";editP=false;selDay=null;
+  PL.active=id;savePL();loadS();initLib();
+  const c=S.cur;W=null;cI=-1;
+  if(c&&c.W&&c.W.exs){W=c.W;cI=typeof c.cI=="number"?c.cI:-1;closed=!!c.closed;nameIn=c.nameIn||"";if(cI>=0&&W.exs[cI])draft=draftFor(W.exs[cI]);else cI=-1}
+  closeSet();setLang(APP.lang);window.scrollTo(0,0);
+}
+function addProfile(){
+  const v=(npVal||"").trim();if(!v)return;
+  const id="p"+Date.now();
+  PL.list.push({id:id,name:v,photo:null});PL.active=id;savePL();
+  S=BLANK();S.profile={name:v,photo:null,since:Date.now()};save();initLib();
+  npVal="";newProf=false;
+  rStop();W=null;cI=-1;closed=false;picking=false;tabK="home";
+  closeSet();setLang(APP.lang);window.scrollTo(0,0);toast(t("profNew")+" ✓","up");
+}
+function drawSet(){
+  const e=$("set");
+  if(!setOpen){e.classList.add("hide");e.innerHTML="";return}
+  const me=PL.list.find(x=>x.id==PL.active)||{name:"",photo:null};
+  const chip=(on,lab,call)=>'<button class="chip'+(on?' ac':'')+'" onclick="'+call+'">'+lab+'</button>';
+  let h='<div class="dwrap"><div class="row" style="margin-bottom:14px"><div class="ttl" style="margin:0">'+t("setT")+'</div><button class="btn sec" style="width:auto;padding:10px 14px" onclick="closeSet()">'+t("close")+'</button></div>';
+  h+='<div class="card"><div class="lbl">'+t("setLang")+'</div><div style="margin-top:2px">'+chip(APP.lang=="fr","Français","setLang('fr')")+chip(APP.lang=="en","English","setLang('en')")+chip(APP.lang=="ko","한국어","setLang('ko')")+'</div></div>';
+  h+='<div class="card"><div class="lbl">'+t("setTheme")+'</div><div style="margin-top:2px">'+chip(APP.theme=="light","☀️ "+t("thLight"),"setTheme('light')")+chip(APP.theme=="dark","🌙 "+t("thDark"),"setTheme('dark')")+chip(APP.theme=="system","📱 "+t("thSys"),"setTheme('system')")+'</div></div>';
+  h+='<div class="card"><div class="lbl">'+t("setProf")+'</div><div class="pl" style="border:0;padding:10px 0 6px">'+av(me,36)+'<span><b>'+esc(me.name||t("nick"))+'</b><div class="hint" style="margin:0">'+t("profActive")+'</div></span><button class="btn sec" style="width:auto;margin-left:auto;padding:8px 12px;font-size:13px" onclick="closeSet();onbOpen(true)">'+t("profEdit")+'</button></div>';
+  const others=PL.list.filter(x=>x.id!=PL.active);
+  if(others.length)h+='<div class="hint" style="margin:8px 0 4px">'+t("profSwitch")+'</div>'+others.map(x=>'<button class="pk" style="display:flex;gap:10px;align-items:center" onclick="switchProfile(\''+x.id+'\')">'+av(x,30)+'<span>'+esc(x.name||"—")+'</span></button>').join("");
+  h+=newProf?'<input class="inp" id="np" maxlength="20" placeholder="'+esc(t("nick"))+'" value="'+esc(npVal)+'" oninput="npVal=this.value"><button class="btn" onclick="addProfile()">'+t("profCreate")+'</button><button class="btn sec" style="margin-top:8px" onclick="newProf=false;drawSet()">'+t("cancel")+'</button>'
+    :'<button class="btn sec" style="margin-top:10px" onclick="newProf=true;drawSet()">＋ '+t("profCreate")+'</button>';
+  h+='</div>';
+  h+='<div class="card"><div class="lbl">'+t("dataT")+'</div><div class="hint" style="margin:4px 0 10px">'+t("dataH")+'</div><button class="btn sec" onclick="expData()">'+t("expB")+'</button><label class="btn sec" style="margin-top:8px;display:block;text-align:center;cursor:pointer">'+t("impB")+'<input type="file" accept="application/json,.json" hidden onchange="impData(this)"></label></div>';
+  h+='<div class="card"><div class="lbl">'+t("instT")+'</div><div class="hint" style="margin-top:6px">'+t("instI")+'<br>'+t("instA")+'</div></div></div>';
+  e.innerHTML=h;e.classList.remove("hide");e.scrollTop=0;
+}
 function setLang(l){
-  S.lang=l;save();document.documentElement.lang=l;
-  ["fr","en","ko"].forEach(x=>$("l-"+x).classList.toggle("on",l==x));
+  APP.lang=l;saveApp();S.lang=l;save();document.documentElement.lang=l;
+
   const sps=$("sps");if(sps)sps.textContent=l=="ko"?"불러오는 중…":l=="en"?"Loading…":"Chargement…";
-  [["home","🏠"],["tpl","📋"],["prog","📈"],["weight","⚖️"]].forEach(a=>{$("t-"+a[0]).innerHTML="<span>"+a[1]+"</span><span>"+t(a[0])+"</span>"});
-  render();drawRest();drawDay();
+  NAVI.forEach(a=>{$("t-"+a[0]).innerHTML=a[1]+"<span>"+t(a[0])+"</span>"});
+  render();drawRest();drawDay();drawSet();
 }
 function delta(n,i,s){
   const L=lastOf(n);if(!L)return{c:"eq",t:t("nw")};
@@ -316,8 +451,7 @@ function impData(inp){
 function onb(){
   const e=!!S.profile;
   $("onb").innerHTML='<div class="onb"><div class="num" style="font-size:30px">'+(e?t("profile"):t("welcome"))+'</div><div class="hint" style="margin:6px 0 22px">'+(e?"":t("welcomeH"))+'</div><label class="photo">'+av(pd,110,true)+'<i>📷</i><input type="file" accept="image/*" hidden onchange="pickPhoto(this)"></label><div class="hint" style="margin-top:10px">'+t("photoH")+'</div><input class="inp" id="nk" maxlength="20" placeholder="'+esc(t("nick"))+'" value="'+esc(pd.name)+'" oninput="pd.name=this.value;$(\'ob\').disabled=!pd.name.trim()" autocomplete="off"><button class="btn" id="ob" onclick="saveProf()"'+(pd.name.trim()?"":" disabled")+'>'+(e?t("saveBtn"):t("lets"))+'</button>'+(e?'<button class="btn sec" style="margin-top:8px" onclick="editP=false;render()">'+t("cancel")+'</button>':'')
-  +'<div class="card" style="margin-top:18px;text-align:left"><div class="lbl">'+t("dataT")+'</div><div class="hint" style="margin:4px 0 10px">'+t("dataH")+'</div><button class="btn sec" onclick="expData()">'+t("expB")+'</button><label class="btn sec" style="margin-top:8px;display:block;text-align:center;cursor:pointer">'+t("impB")+'<input type="file" accept="application/json,.json" hidden onchange="impData(this)"></label></div>'
-  +'<div class="card" style="text-align:left"><div class="lbl">'+t("instT")+'</div><div class="hint" style="margin-top:6px">'+t("instI")+'<br>'+t("instA")+'</div></div>'+'</div>';
+  +'</div>';
 }
 
 /* ---------- Chrono de repos ---------- */
@@ -536,11 +670,16 @@ function workout(){
   }
   if(cI>=0){
     const ex=W.exs[cI],n=ex.n,l=lastOf(n),hl=fresh[n]&&!ex.sets.length,chg=restOf(n)!=defRest(n),C=isC(n),rn=real(ex.sets).length;
-    h+='<div class="row" style="margin-bottom:10px"><button class="btn sec" style="width:auto" onclick="back()">'+t("back")+'</button>'+(W.started?'<button class="btn sec" style="width:auto" onclick="pauseW()">'+t("pauseB")+'</button>':'')+'</div><div class="card"><div class="row"><div class="exn">'+esc(nm(n))+'</div></div><div class="hint">'+(l?t("last")+" : "+(C?f(Math.round(dist(l[l.length-1])*10)/10)+" km · "+l[l.length-1].min+" min":f(l[0].kg)+" kg × "+l[0].reps+" · "+l.length+" "+t("sets")):t("first"))+'</div>';
+    const nd=isT(n)?ex.sets.filter(x=>x.tm&&!x.w).length:C?ex.sets.filter(x=>x.c).length:rn,cur=nd+1,tot=Math.max(ex.plan||1,cur);
+    h+='<div class="exhd"><div class="exti">'+esc(nm(n))+'</div><div class="serie">'+(warm?t("warm"):t("setXY").replace("%1",cur).replace("%2",tot))+'</div>'
+      +'<div class="lastp">'+(l?t("lastS")+' : '+(C?f(Math.round(dist(l[l.length-1])*10)/10)+" km · "+l[l.length-1].min+" min":isT(n)?fmtT(Math.max.apply(null,l.map(z=>z.tm))):(function(){const bb=l.reduce((m,z)=>!m||e1(z)>e1(m)?z:m,null);return f(bb.kg)+" kg × "+bb.reps})()):t("first"))+'</div></div><div class="card">'
     h+=injCard(n)+recapEx(n);
+    h+='<button class="opt" onclick="exOpts=!exOpts;render()">'+t("opts")+(exOpts?' ▴':' ▾')+'</button>';
+    if(exOpts){
     h+=catOpen?'<div class="inj"><div class="lbl">'+t("catCh")+'</div><div class="hint" style="margin:2px 0 6px">'+t("catChH")+'</div>'+catChips(catOf(libOf(n)),"chgCat")+'<button class="btn sec" style="margin-top:8px" onclick="catOpen=false;render()">'+t("cancel")+'</button></div>':'<button class="chip" style="margin:0 0 8px" onclick="catOpen=true;render()">'+(C?'🏃 ':'')+catL(catOf(libOf(n)))+' ✎</button>';
     h+='<div class="hint" style="margin:0 0 8px">'+t("measT")+' : '+KINDS.map(k=>'<button class="chip'+(kindOf(n)==k[0]?' ac':'')+'" style="margin:2px 4px 2px 0;padding:7px 11px;font-size:13px" onclick="setKind(\''+n+'\',\''+k[0]+'\')">'+t(k[1])+'</button>').join("")+'</div>';
-    if(C)h+='<div class="hint" style="margin:0 0 8px">'+t("cMode")+' : '+MODES.map(m=>'<button class="chip'+(modeOf(n)==m[0]?' ac':'')+'" style="margin:2px 4px 2px 0;padding:5px 9px;font-size:12px" onclick="setMode(\''+n+'\',\''+m[0]+'\')">'+t(m[1])+'</button>').join("")+'</div>';if(!C)h+='<div class="step rst'+(hl?' hl':'')+'"><div><button onclick="sr(-15)">−</button><b>⏱ '+fmt(restOf(n))+(chg?' · '+t("custom"):'')+'</b><button onclick="sr(15)">+</button></div></div><div class="hint" style="margin-top:6px">'+t("rbs")+(hl?' — '+t("pickRest"):'')+'</div>';
+    if(C)h+='<div class="hint" style="margin:0 0 8px">'+t("cMode")+' : '+MODES.map(m=>'<button class="chip'+(modeOf(n)==m[0]?' ac':'')+'" style="margin:2px 4px 2px 0;padding:5px 9px;font-size:12px" onclick="setMode(\''+n+'\',\''+m[0]+'\')">'+t(m[1])+'</button>').join("")+'</div>';
+    }
     let ri=0;
     ex.sets.forEach(z=>{
       if(z.c){h+='<div class="set eq"><span class="n">🏃</span><span class="val">'+f(Math.round(dist(z)*10)/10)+' <small>km</small> · '+z.min+' <small>min</small>'+(z.inc?' · '+f(z.inc)+' <small>'+incL(n)+'</small>':'')+'</span><span class="tag eq">'+f(Math.round(spdOf(z)*10)/10)+' km/h</span></div>';return}
@@ -549,8 +688,10 @@ function workout(){
         h+='<div class="set '+c2+'"><span class="n">'+(z.w?'🔥':ri)+'</span><span class="val">'+fmtT(z.tm)+'</span><span class="tag '+c2+'">'+(z.w?t("warmS"):pv?(dd>0.5?"+"+Math.round(dd)+" s":dd<-0.5?"−"+Math.round(-dd)+" s":t("same")):t("nw"))+'</span></div>';return}
       if(z.w){h+='<div class="set eq"><span class="n">🔥</span><span class="val">'+f(z.kg)+' <small>kg</small> × '+z.reps+'</span><span class="tag eq">'+t("warmS")+'</span></div>';return}
       const d=delta(n,ri++,z);h+='<div class="set '+d.c+'"><span class="n">'+ri+'</span><span class="val">'+f(z.kg)+' <small>kg</small> × '+z.reps+'</span><span class="tag '+d.c+'">'+d.t+'</span></div>';});
-    const fld=(k,lb,fn)=>'<span class="fld"><input type="number" inputmode="decimal" step="any" min="0" data-k="'+k+'" value="'+draft[k]+'" aria-label="'+esc(lb)+'" oninput="'+fn+'(\''+k+'\',this.value)"><small>'+esc(lb)+'</small></span>';
+    const fld=(k,lb,fn)=>'<span class="fld"><input type="text" inputmode="decimal" step="any" min="0" data-k="'+k+'" value="'+draft[k]+'" aria-label="'+esc(lb)+'" oninput="'+fn+'(\''+k+'\',this.value)"><small>'+esc(lb)+'</small></span>';
     const stp=(k,d,lb)=>'<div><button onclick="ad(\''+k+'\','+(-d)+')">−</button>'+fld(k,lb,"setD")+'<button onclick="ad(\''+k+'\','+d+')">+</button></div>';
+    const bigfld=(k,d,lb)=>'<div class="bigc"><div class="bigv"><input type="text" inputmode="decimal" step="any" min="0" data-k="'+k+'" value="'+draft[k]+'" aria-label="'+esc(lb)+'" oninput="setD(\''+k+'\',this.value)"><small>'+lb+'</small></div><div class="bigb"><button onclick="ad(\''+k+'\','+(-d)+')">−</button><button onclick="ad(\''+k+'\','+d+')">+</button></div></div>';
+    const restRow=(n2,chg2,hl2)=>'<div class="rowb rest'+(hl2?' hl':'')+'"><button class="mini" onclick="sr(-15)">−</button><span>⏱ '+t("restPlan")+' · '+fmt(restOf(n2))+(chg2?' · '+t("custom"):'')+'</span><button class="mini" onclick="sr(15)">+</button></div>';
     if(isT(n)){
       h+='<div class="row" style="margin:16px 0 8px"><span class="lbl">'+(warm?t("warm"):t("tHold")+' '+(ex.sets.filter(x=>x.tm&&!x.w).length+1)+(ex.plan?' / '+Math.max(ex.plan,ex.sets.filter(x=>x.tm&&!x.w).length+1):''))+'</span><button class="chip'+(warm?' ac':'')+'" style="margin:0" onclick="warm=!warm;render()">'+t("warm")+'</button></div>';
       h+='<div class="step">'+'<div><button onclick="ad(\'tm\',-5)">−</button>'+fld("tm",t("tSec"),"setD")+'<button onclick="ad(\'tm\',5)">+</button></div>'+'</div><div class="hint" style="margin-top:6px">⏱ '+fmtT(draft.tm||0)+'</div>';
@@ -564,12 +705,13 @@ function workout(){
       else h+='<div class="step">'+stc("min",1,t("cMinL"))+stc("km",0.5,t("cKm"))+'</div><div class="step" style="margin-top:6px">'+stc("inc",1,incL(n))+'</div><div class="hint" id="cHint" style="margin-top:6px">'+t("cAvg")+' ≈ '+f(Math.round(spdOf(draft)*10)/10)+' km/h</div>';
       h+='<button class="btn" style="margin-top:12px" onclick="ok()">'+t("okC")+'</button>';
     }else{
-      h+='<div class="row" style="margin:16px 0 8px"><span class="lbl">'+(warm?t("warm"):t("set")+' '+(rn+1)+(ex.plan?' / '+Math.max(ex.plan,rn+1):''))+'</span><button class="chip'+(warm?' ac':'')+'" style="margin:0" onclick="warm=!warm;render()">'+t("warm")+'</button></div>';
-      if(warm)h+='<div class="hint" style="margin:-4px 0 8px">'+t("warmH")+'</div>';
-      h+='<div class="step">'+stp("kg",2.5,"kg")+stp("reps",1,"reps")+'</div>';
-      h+='<button class="btn" style="margin-top:12px" onclick="ok()">'+(warm?t("okW"):t("start")+' '+fmt(restOf(n)))+'</button>';
+      h+='<div class="big2">'+bigfld("kg",2.5,"KG")+bigfld("reps",1,"REPS")+'</div>';
+      h+='<button class="rowb'+(warm?' on':'')+'" onclick="warm=!warm;render()"><span>'+t("warm")+(warm?' · '+t("warmH"):'')+'</span><span>'+(warm?'✓':'›')+'</span></button>';
+      h+=restRow(n,chg,hl)+'<button class="btn" style="margin-top:12px" onclick="ok()">'+(warm?t("okW"):t("valid"))+'</button>';
     }
-    h+='<button class="btn sec" style="margin-top:8px" onclick="fin()">'+(W.started?(cI+1<W.exs.length?t("nextEx")+' '+esc(nm(W.exs[cI+1].n)):t("doneEnd")):t("fin"))+'</button></div>';
+    h+='<button class="lnk" onclick="fin()">'+(W.started?(cI+1<W.exs.length?t("nextEx")+' '+esc(nm(W.exs[cI+1].n)):t("doneEnd")):t("fin"))+'</button>';
+    if(W.started&&cI+1<W.exs.length&&W.exs.some(e=>e.sets.length))h+='<button class="lnk" style="font-weight:600;padding-top:6px;color:var(--mu)" onclick="endS()">'+t("doneEnd")+'</button>';
+    h+='</div>';
     return h;
   }
   h+='<input class="wname" id="wnm" maxlength="40" value="'+esc(W.name||"")+'" placeholder="'+esc(t("nameP"))+'" aria-label="'+esc(t("nameP"))+'" oninput="W.name=this.value" onchange="syncName()"><div class="hint" style="margin:0 2px 12px">'+(W.started?fmtD(wDur())+' · '+W.exs.filter(e=>e.sets.length).length+'/'+W.exs.length+' '+t("exos"):t("prepT"))+'</div>';
@@ -632,6 +774,7 @@ function home(){
 const dk=ts=>{const d=new Date(ts);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 function calNav(d){calM+=d;while(calM<0){calM+=12;calY--}while(calM>11){calM-=12;calY++}render()}
 function calNow(){const d=new Date();calY=d.getFullYear();calM=d.getMonth();render()}
+function pageTitle(k){return '<div class="ttl">'+t(k)+'</div>'}
 function tplv(){
   const by={};S.hist.forEach(h=>{by[dk(h.t)]=1});
   const tk=dk(Date.now()),s0=startD(S.profile.since),n0=startD(Date.now());
@@ -649,7 +792,7 @@ function tplv(){
       else c+='<button class="dc'+(td?' t':'')+'" onclick="openDay(\''+k+'\')">'+d+'</button>'}
     h+='<div class="card cal"><div class="cg">'+c+'</div></div>';
   }
-  $("v-tpl").innerHTML=h;
+  $("v-tpl").innerHTML=pageTitle("tpl")+h;
 }
 function delAsk(ts){delTs=ts;drawDay()}
 function delNo(){delTs=null;drawDay()}
@@ -750,11 +893,55 @@ function advCard(all){
   if(!tips.length)tips.push(F?"🎯 Everything is moving: add 2.5 kg or one rep on your first exercise next time.":"🎯 Tout avance : vise +2,5 kg ou une rép de plus sur ton premier exercice la prochaine fois.");
   return '<div class="card"><div class="lbl">'+t("advT")+'</div><div class="recap" style="margin-top:8px">'+esc(good)+'</div>'+tips.slice(0,3).map(x=>'<div class="wl2">'+esc(x)+'</div>').join("")+'</div>';
 }
+const wkStart=ts=>{const d=new Date(ts);d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d.getTime()};
+function wkBounds(off){const a=wkStart(Date.now())-off*7*864e5;return[a,a+7*864e5]}
+function wkLabel(off){
+  const[a,b]=wkBounds(off),d1=new Date(a),d2=new Date(b-864e5);
+  const sameM=d1.getMonth()==d2.getMonth();
+  return d1.toLocaleDateString(t("loc"),sameM?{day:"numeric"}:{day:"numeric",month:"short"})+" – "+d2.toLocaleDateString(t("loc"),{day:"numeric",month:"short"});
+}
+function wkNav(d){wkOff=Math.max(0,wkOff+d);render()}
+const wkSets=(off,n)=>{const[a,b]=wkBounds(off);let r=[];S.hist.forEach(h=>{if(h.t>=a&&h.t<b&&h.ex[n])r=r.concat(h.ex[n])});return r};
+const bestDisp=(n,a)=>{
+  if(!a||!a.length)return null;
+  if(isT(n)){const v=tOf(a);return v?{txt:fmtT(v),v:v}:null}
+  if(isC(n)){const v=cOf(a);return v?{txt:f(Math.round(v*10)/10)+" km",v:v}:null}
+  const b=bestSet(a);return b?{txt:f(b.kg)+" kg × "+b.reps,kg:b.kg,reps:b.reps,v:e1(b)}:null;
+};
+function weekCard(){
+  const[a,b]=wkBounds(wkOff);
+  const ss=S.hist.filter(h=>h.t>=a&&h.t<b);
+  let h='<div class="wknav"><button onclick="wkNav(1)" aria-label="'+esc(t("wkPrev"))+'">‹</button><div class="wkl">'+wkLabel(wkOff)+'</div><button onclick="wkNav(-1)"'+(wkOff?'':' disabled')+'>›</button></div>';
+  h+='<div class="wkc">'+SVG.tpl.replace("<svg","<svg width=\"19\" height=\"19\"")+'<span><b>'+ss.length+'</b> '+t(ss.length==1?"nSess1":"nSess")+'</span></div>';
+  if(!ss.length)return h+'<div class="card hint" style="padding:18px">'+t("wkNone")+'</div>';
+  const names=[...new Set(ss.flatMap(x=>Object.keys(x.ex)))].sort((x,y)=>nm(x).localeCompare(nm(y),S.lang));
+  names.forEach(n=>{
+    const cur=bestDisp(n,wkSets(wkOff,n)),prv=bestDisp(n,wkSets(wkOff+1,n));
+    if(!cur)return;
+    let bad="";
+    if(prv){
+      const dv=[];
+      if(cur.kg!=null&&prv.kg!=null){
+        if(Math.abs(cur.kg-prv.kg)>.01)dv.push((cur.kg>prv.kg?"+":"−")+f(Math.abs(cur.kg-prv.kg))+" kg");
+        if(cur.reps!=prv.reps)dv.push((cur.reps>prv.reps?"+":"−")+Math.abs(cur.reps-prv.reps)+" "+t("rep"));
+      }else if(isT(n)){if(Math.abs(cur.v-prv.v)>.5)dv.push((cur.v>prv.v?"+":"−")+Math.round(Math.abs(cur.v-prv.v))+" s")}
+      else if(Math.abs(cur.v-prv.v)>.05)dv.push((cur.v>prv.v?"+":"−")+f(Math.round(Math.abs(cur.v-prv.v)*10)/10)+" km");
+      const up=cur.v>prv.v+.01,dn=cur.v<prv.v-.01;
+      bad=dv.length?'<span class="pill '+(up?"up":dn?"dn":"eq")+'">'+dv.join(" · ")+'</span>':'<span class="pill eq">=</span>';
+    }
+    h+='<div class="card"><div class="exn" style="font-size:19px;text-transform:uppercase;margin-bottom:8px">'+esc(nm(n))+'</div>'
+      +'<div class="wkl2"><span>'+t("wkPrev")+'</span><b>'+(prv?prv.txt:'<span class="hint" style="font-weight:600">'+t("wkNoRef")+'</span>')+'</b></div>'
+      +'<div class="wkl2"><span>'+t("wkThis")+'</span><b>'+cur.txt+'</b>'+bad+'</div></div>';
+  });
+  const notes=ss.filter(x=>x.rating||x.note);
+  if(notes.length)h+='<div class="card"><div class="exn" style="font-size:18px;text-transform:uppercase;margin-bottom:6px">'+t("noteT")+'</div>'+notes.map(x=>'<div class="wl2"><div class="hint" style="margin:0 0 2px">'+dt(x.t)+(x.rating?' · '+EMO[x.rating-1]+' '+t("rl"+x.rating):'')+'</div>'+(x.note?esc(x.note):'')+'</div>').join("")+'</div>';
+  return h;
+}
 function prog(){
   const hs=S.hist;
-  if(!hs.length){$("v-prog").innerHTML='<div class="card hint" style="padding:18px">'+t("noProg")+'</div>';return}
+  if(!hs.length){$("v-prog").innerHTML=pageTitle("prog")+'<div class="card hint" style="padding:18px">'+t("noProg")+'</div>';return}
   const all=[...new Set(hs.flatMap(x=>Object.keys(x.ex)))].sort((a,b)=>nm(a).localeCompare(nm(b),S.lang));
-  let h=prCard(all);
+  let h=weekCard()+prCard(all);
   h+='<div class="card"><div class="lbl">'+t("mine")+'</div><div class="hint" style="margin:2px 0 2px">'+t("mineH")+'</div>';
   all.forEach(n=>{
     const v=series(n),p=v.length>1?pct(v[v.length-1],v[v.length-2]):0,pr=v.length>1&&v[v.length-1]>=Math.max(...v.slice(0,-1));
@@ -762,7 +949,7 @@ function prog(){
   });
   h+='</div>';
   h+=advCard(all);
-  $("v-prog").innerHTML=h;
+  $("v-prog").innerHTML=pageTitle("prog")+h;
 }
 
 /* ---------- Note de séance & jours manqués ---------- */
@@ -833,9 +1020,9 @@ function wAdd(){
 function wSaveH(){const h=num($("wh1").value);if(!(h>=100&&h<=250)){toast(t("wBad"),"dn");return}S.height=h;hEdit=false;save();render()}
 function delW(ts){S.weights=S.weights.filter(w=>w.t!=ts);save();render()}
 function weightv(){
-  const e=$("v-weight"),ws=S.weights;
+  const e=$("v-weight"),ws=S.weights||[],TT=pageTitle("weight");
   if(!S.height||!ws.length){
-    e.innerHTML='<div class="card"><div class="exn">⚖️ '+t("weight")+'</div><div class="hint">'+t("wSetup")+'</div><input class="inp" id="wh" type="number" inputmode="decimal" placeholder="'+esc(t("wH"))+'" value="'+(S.height||"")+'"><input class="inp" id="wk" type="number" inputmode="decimal" step="0.1" placeholder="'+esc(t("wK"))+'"><button class="btn" onclick="wSetup()">'+t("wGo")+'</button></div>';
+    e.innerHTML=TT+'<div class="card"><div class="exn">⚖️ '+t("weight")+'</div><div class="hint">'+t("wSetup")+'</div><input class="inp" id="wh" type="text" inputmode="decimal" placeholder="'+esc(t("wH"))+'" value="'+(S.height||"")+'"><input class="inp" id="wk" type="text" inputmode="decimal" step="0.1" placeholder="'+esc(t("wK"))+'"><button class="btn" onclick="wSetup()">'+t("wGo")+'</button></div>';
     return;
   }
   const last=ws[ws.length-1],hm=S.height/100,b=last.kg/(hm*hm),c=bmiCat(b),lo=18.5*hm*hm,hi=24.9*hm*hm;
@@ -843,9 +1030,9 @@ function weightv(){
   let h='<div class="card"><div class="row"><div class="num">'+f(last.kg)+' <small style="font-size:15px;color:var(--mu)">kg</small></div><span class="pill eq"><span style="color:'+c[2]+'">●</span> '+t(c[3])+'</span></div>'+pie(b);
   h+=BMIC.map((x,i)=>'<div class="lg2"><i style="background:'+x[2]+'"></i><span'+(x==c?' style="font-weight:800"':'')+'>'+t(x[3])+(x==c?' ◀':'')+'</span><small>'+(i==0?'< '+f(x[1]):i==BMIC.length-1?'≥ '+f(x[0]):f(x[0])+' – '+f(x[1]-.1))+'</small></div>').join("");
   h+='<div class="hint" style="margin-top:10px">'+t("wNorm")+' : <b>'+f(Math.round(lo*10)/10)+' – '+f(Math.round(hi*10)/10)+' kg</b><br>'+st+'</div><div class="hint">'+t("wNote")+'</div>';
-  h+=hEdit?'<div class="row" style="gap:8px"><input class="inp" id="wh1" type="number" inputmode="decimal" value="'+S.height+'" style="margin:6px 0 0"><button class="btn" style="width:auto;padding:12px 18px;margin-top:6px" onclick="wSaveH()">OK</button></div>':'<button class="chip" onclick="hEdit=true;render()">✎ '+t("wEditH")+' : '+f(S.height)+' cm</button>';
+  h+=hEdit?'<div class="row" style="gap:8px"><input class="inp" id="wh1" type="text" inputmode="decimal" value="'+S.height+'" style="margin:6px 0 0"><button class="btn" style="width:auto;padding:12px 18px;margin-top:6px" onclick="wSaveH()">OK</button></div>':'<button class="chip" onclick="hEdit=true;render()">✎ '+t("wEditH")+' : '+f(S.height)+' cm</button>';
   h+='</div>';
-  h+='<div class="card"><div class="lbl">'+t("wAdd")+'</div><div class="row" style="gap:8px"><input class="inp" id="wd" type="date" value="'+isoD(Date.now())+'" style="margin:8px 0 0"><input class="inp" id="wk2" type="number" inputmode="decimal" step="0.1" placeholder="kg" style="margin:8px 0 0"></div><button class="btn" style="margin-top:8px" onclick="wAdd()">'+t("wAddB")+'</button></div>';
+  h+='<div class="card"><div class="lbl">'+t("wAdd")+'</div><div class="row" style="gap:8px"><input class="inp" id="wd" type="date" value="'+isoD(Date.now())+'" style="margin:8px 0 0"><input class="inp" id="wk2" type="text" inputmode="decimal" step="0.1" placeholder="kg" style="margin:8px 0 0"></div><button class="btn" style="margin-top:8px" onclick="wAdd()">'+t("wAddB")+'</button></div>';
   const R=[[30,"1M"],[90,"3M"],[180,"6M"],[365,S.lang=="fr"?"1A":"1Y"],[0,t("wAll")]];
   const pts=wRange?ws.filter(w=>w.t>=Date.now()-wRange*864e5):ws;
   h+='<div class="card"><div class="lbl">'+t("wCurve")+'</div><div style="margin:6px 0">'+R.map(r=>'<button class="chip'+(wRange==r[0]?' ac':'')+'" onclick="wRange='+r[0]+';render()">'+r[1]+'</button>').join("")+'</div>';
@@ -855,20 +1042,25 @@ function weightv(){
   }else h+=(pts.length?wChart(pts):"")+'<div class="hint">'+t("wNone")+'</div>';
   h+='</div><div class="card"><div class="lbl">'+t("wHist")+'</div>';
   ws.slice().reverse().slice(0,10).forEach(w=>{const i=ws.indexOf(w),dl=i?w.kg-ws[i-1].kg:0;h+='<div class="wl2 row"><span>'+new Date(w.t).toLocaleDateString(t("loc"),{day:"numeric",month:"short",year:"numeric"})+'</span><span><b>'+f(w.kg)+' kg</b> <small class="eq">'+(i?(dl>0.04?"▲ +":dl<-0.04?"▼ −":"• ")+f(Math.abs(Math.round(dl*10)/10)):"")+'</small> <button class="btn sec" style="width:auto;padding:3px 9px;font-size:12px" onclick="delW('+w.t+')">✕</button></span></div>'});
-  e.innerHTML=h+'</div>';
+  e.innerHTML=TT+h+'</div>';
 }
 
+function wbar(){
+  const e=$("wbar"),on=!!W&&cI>=0&&!!S.profile&&!editP&&tabK=="home"&&!picking;
+  e.classList.toggle("hide",!on);
+  if(on)e.querySelector(".in").innerHTML='<button onclick="back()" aria-label="'+esc(t("back"))+'">←</button><b>'+esc(W.name||t("newW"))+'</b><button onclick="'+(W.started?'pauseW()':'back()')+'" aria-label="'+esc(t("pauseB"))+'">'+(W.started?'❚❚':'')+'</button>';
+}
 function render(){
   const need=!S.profile||editP;
   $("onb").classList.toggle("hide",!need);$("main").classList.toggle("hide",need);$("nav").classList.toggle("hide",need);
-  $("me").classList.toggle("hide",!S.profile);
-  if(S.profile)$("me").innerHTML=av(S.profile,36)+'<span>'+esc(S.profile.name)+'</span>';
-  if(need){onb();return}
+  $("gear").classList.toggle("hide",need);
+  if(need){wbar();onb();return}
   ["home","tpl","prog","weight"].forEach(k=>{$("v-"+k).classList.toggle("hide",k!==tabK);$("t-"+k).classList.toggle("on",k===tabK)});
-  home();tplv();prog();weightv();
+  home();tplv();prog();weightv();wbar();
   if(W&&W.started&&!closed&&tabK!="home"){const e=$("v-"+tabK);e.innerHTML='<div class="card tp" onclick="tab(\'home\')" style="border-color:var(--ac)"><div class="row"><div><b>'+(W.pzAt?'⏸ '+t("pausedT"):'▶ '+t("ongoingT"))+'</b><div class="hint" style="margin:2px 0 0">'+esc(W.name||t("newW"))+' · '+fmtD(wDur())+' · '+t("tapBack")+'</div></div><span class="pill eq">→</span></div></div>'+e.innerHTML}
   S.cur=W?{W:W,cI:cI,closed:closed,nameIn:nameIn,rs:rs&&!rs.done?{e:rs.end,n:rs.n,x:rs.next,t:rs.total}:null}:null;save();
 }
+applyTheme();initLib();
 if(S.cur&&S.cur.W&&S.cur.W.exs){W=S.cur.W;cI=typeof S.cur.cI=="number"?S.cur.cI:-1;closed=!!S.cur.closed;nameIn=S.cur.nameIn||"";
   if(cI>=0&&W.exs[cI])draft=draftFor(W.exs[cI]);else cI=-1;
   const r=S.cur.rs;if(r&&r.e>Date.now()+500)startRest(Math.round((r.e-Date.now())/1000),r.n,r.x);}

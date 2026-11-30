@@ -13,5 +13,5 @@ self.addEventListener("fetch",e=>{
       .catch(()=>caches.match("./index.html",{ignoreSearch:true}).then(c=>c||caches.match("./"))));
     return;
   }
-  e.respondWith(caches.match(r,{ignoreSearch:true}).then(c=>c||fetch(r).then(n=>{const cp=n.clone();caches.open(V).then(x=>x.put(r,cp)).catch(()=>{});return n})));
+  e.respondWith(caches.match(r,{ignoreSearch:true}).then(c=>c||fetch(r).then(n=>{const cp=n.clone();caches.open(V).then(x=>x.put(r,cp)).catch(()=>{});return n}).catch(()=>new Response("",{status:504}))));
 });
