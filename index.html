@@ -103,6 +103,8 @@ input#q:focus{outline:2px solid var(--ac)}
 .rowb.rest{text-transform:none;font-family:inherit;font-size:15px;font-weight:600;padding:7px 8px}
 .rowb.hl{border-color:var(--ac)}
 .rowb .mini{width:42px;height:38px;border:0;border-radius:9px;background:var(--in);color:var(--tx);font-size:19px;font-weight:700;font-family:inherit}
+.injr{margin-left:auto}
+.injr .chip{margin:0}
 .opt{background:transparent;border:0;color:var(--mu);font-size:13px;font-weight:700;padding:4px 0 10px;font-family:inherit}
 .lnk{display:block;width:100%;background:transparent;border:0;color:var(--tx);font-size:15px;font-weight:700;text-decoration:underline;padding:16px 0 4px;font-family:inherit}
 .wname{width:100%;background:transparent;border:0;border-bottom:1.5px dashed var(--ln);color:var(--tx);font-size:22px;font-weight:800;font-family:inherit;padding:2px 0 4px;letter-spacing:-.02em}
@@ -290,7 +292,7 @@ const fresh={};
 const nm=n=>{const x=LIB.find(y=>y[0]==n);return x?(S.lang=="fr"?x[0]:x[1]):n};
 const restOf=n=>{const x=LIB.find(y=>y[0]==n);return x?x[2]:120};
 
-let W=null,cI=-1,startPick=false,editPick=false,renId=null,renVal="",wRange=180,hEdit=false,mR="",mN="",nEd=null,nR=0,nT="",delTs=null,exOpts=false,wkOff=0,setOpen=false,newProf=false,npVal="",warm=false,held=false,qF=false,ncOpen=false,ncVal="",catOpen=false,pendLib=null,injOpen=false,iP="",iF="now",iN="",calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay=null,prSel="Développé couché",picking=false,q="",draft={kg:20,reps:10},closed=false,tabK="home",editP=false,pd={name:"",photo:null},nameIn="",pend=null,ac=null,rs=null,ti=null,tt=null;
+let W=null,cI=-1,startPick=false,editPick=false,renId=null,renVal="",wRange=180,hEdit=false,mR="",mN="",nEd=null,nR=0,nT="",delTs=null,exOpts=false,wkOff=0,atHome=false,setOpen=false,newProf=false,npVal="",warm=false,held=false,qF=false,ncOpen=false,ncVal="",catOpen=false,pendLib=null,injOpen=false,iP="",iF="now",iN="",calY=new Date().getFullYear(),calM=new Date().getMonth(),selDay=null,prSel="Développé couché",picking=false,q="",draft={kg:20,reps:10},closed=false,tabK="home",editP=false,pd={name:"",photo:null},nameIn="",pend=null,ac=null,rs=null,ti=null,tt=null;
 const $=id=>document.getElementById(id);
 const f=x=>x.toLocaleString(t("loc"),{maximumFractionDigits:1});
 const fmt=s=>Math.floor(s/60)+":"+String(s%60).padStart(2,"0");
@@ -419,7 +421,9 @@ function spark(v,w,h){
   return '<svg width="'+w+'" height="'+h+'" viewBox="0 0 '+w+' '+h+'" class="'+cl(v[v.length-1]-v[0])+'"><polyline points="'+pts+'" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 }
 function toast(m,c){const e=$("toast");e.textContent=m;e.className="show "+c;clearTimeout(tt);tt=setTimeout(()=>e.className="",1800)}
-function tab(k){tabK=k;render();if(k=="tpl")window.scrollTo(0,0)}
+function tab(k){if(k=="home"&&tabK=="home")return goHome();tabK=k;render();window.scrollTo(0,0)}
+function goHome(){atHome=true;picking=false;cI=-1;startPick=false;editPick=false;tabK="home";render();window.scrollTo(0,0)}
+function goW(){atHome=false;tabK="home";render();window.scrollTo(0,0)}
 
 /* ---------- Profil ---------- */
 function onbOpen(edit){editP=edit;pd=edit?{name:S.profile.name,photo:S.profile.photo}:{name:"",photo:null};render()}
@@ -506,8 +510,8 @@ function drawRest(){
 }
 
 /* ---------- Séance en cours ---------- */
-function newW(){W={name:"",tplId:null,exs:[],start:null,started:false,end:null,pz:0,pzAt:null,inj:null,rating:0,note:""};startPick=false;cI=-1;closed=false;picking=false;nameIn="";render()}
-function startT(id){
+function newW(){atHome=false;W={name:"",tplId:null,exs:[],start:null,started:false,end:null,pz:0,pzAt:null,inj:null,rating:0,note:""};startPick=false;cI=-1;closed=false;picking=false;nameIn="";render()}
+function startT(id){atHome=false;
   const x=S.tpl.find(y=>y.id==id);if(!x)return;
   W={name:x.name,tplId:id,exs:x.exs.map((n,i)=>({n:n,sets:[],plan:(x.plans&&x.plans[i])||(lastOf(n)||[]).length||3,fromT:true})),start:Date.now(),started:true,end:null,pz:0,pzAt:null,inj:null,rating:0,note:""};
   closed=false;picking=false;nameIn="";startPick=false;tabK="home";
@@ -552,8 +556,8 @@ function resumeIdx(){
   const i=W.exs.findIndex(e=>(isC(e.n)?e.sets.filter(z=>z.c).length:isT(e.n)?e.sets.filter(z=>z.tm&&!z.w).length:real(e.sets).length)<(e.plan||1));
   return i<0?0:i;
 }
-function beginW(){if(!W.exs.length)return;W.started=true;W.start=Date.now();openEx(0);window.scrollTo(0,0)}
-function openEx(i){warm=false;held=false;catOpen=false;if(W)W.lastI=i;cI=i;draft=draftFor(W.exs[i]);picking=false;closed=false;render()}
+function beginW(){atHome=false;if(!W.exs.length)return;W.started=true;W.start=Date.now();openEx(0);window.scrollTo(0,0)}
+function openEx(i){warm=false;held=false;catOpen=false;atHome=false;if(W)W.lastI=i;cI=i;draft=draftFor(W.exs[i]);picking=false;closed=false;render()}
 function startEx(n){let i=W.exs.findIndex(x=>x.n==n);if(i<0){W.exs.push({n:n,sets:[],plan:isC(n)?1:((lastOf(n)||[]).length||3)});toast(esc(nm(n))+" "+t("addedT")+" ✓","up")}q="";render()}
 function mvEx(i,d){const j=i+d,a=W.exs;if(j<0||j>=a.length)return;const x=a[i];a[i]=a[j];a[j]=x;if(cI==i)cI=j;else if(cI==j)cI=i;render()}
 function setPlan(i,d){const e=W.exs[i];e.plan=Math.max(1,Math.min(15,(e.plan||3)+d));render()}
@@ -718,7 +722,8 @@ function workout(){
   h+='<input class="wname" id="wnm" maxlength="40" value="'+esc(W.name||"")+'" placeholder="'+esc(t("nameP"))+'" aria-label="'+esc(t("nameP"))+'" oninput="W.name=this.value" onchange="syncName()"><div class="hint" style="margin:0 2px 12px">'+(W.started?fmtD(wDur())+' · '+W.exs.filter(e=>e.sets.length).length+'/'+W.exs.length+' '+t("exos"):t("prepT"))+'</div>';
   if(W.started&&W.pzAt)return h+'<div class="card" style="text-align:center;border-color:var(--ac)"><div class="num" style="font-size:40px">⏸</div><div class="exn">'+t("pausedT")+'</div><div class="hint">'+fmtD(wDur())+'</div><button class="btn" style="margin-top:12px" onclick="pauseW()">'+t("resumeB")+'</button></div>';
   if(!W.started&&W.exs.length)h+='<div class="card hint" style="padding:14px">'+t("prepH")+'</div>';
-  h+=injUI();
+  h+='<div class="row" style="margin:0 0 10px"><button class="btn sec" style="width:auto;padding:11px 15px" onclick="goHome()">'+t("back")+'</button>'+((injOpen||W.inj)?'':'<span class="injr">'+injUI()+'</span>')+'</div>';
+  if(injOpen||W.inj)h+=injUI();
   if(W.tplId){const le=S.hist.filter(x=>x.tplId==W.tplId).pop();if(le&&(le.rating||le.note))h+=recapOf(le)}
   if(!W.exs.length)h+='<div class="card hint" style="padding:18px">'+t("empty")+'</div>';
   W.exs.forEach((ex,i)=>{h+=exCard(ex,i)});
@@ -759,16 +764,17 @@ function editT(id){
   W={name:x.name,tplId:id,exs:x.exs.map((n,i)=>({n:n,sets:[],plan:(x.plans&&x.plans[i])||(lastOf(n)||[]).length||3,fromT:true})),start:null,started:false,end:null,pz:0,pzAt:null,inj:null,rating:0,note:""};
   cI=-1;closed=false;picking=false;editPick=false;startPick=false;tabK="home";render();window.scrollTo(0,0);
 }
+const resumeBan=()=>(W&&W.started&&!closed)?'<div class="card tp" onclick="goW()" style="border-color:var(--ac)"><div class="row"><div><b>'+(W.pzAt?'⏸ '+t("pausedT"):'▶ '+t("ongoingT"))+'</b><div class="hint" style="margin:2px 0 0">'+esc(W.name||t("newW"))+' · '+fmtD(wDur())+' · '+t("tapBack")+'</div></div><span class="pill eq">→</span></div></div>':(W?'<div class="card tp" onclick="goW()" style="border-color:var(--ac)"><div class="row"><div><b>'+t("prepT")+'</b><div class="hint" style="margin:2px 0 0">'+esc(W.name||t("newW"))+' · '+t("tapBack")+'</div></div><span class="pill eq">→</span></div></div>':'');
 function dash(){
   if(startPick&&S.tpl.length)return '<button class="btn sec" style="width:auto;margin-bottom:10px" onclick="startPick=false;render()">'+t("back")+'</button><div class="lt" style="margin:6px 4px 8px">'+t("savedW").toUpperCase()+'</div>'+tplCards(true,false);
   if(editPick&&S.tpl.length)return '<button class="btn sec" style="width:auto;margin-bottom:10px" onclick="editPick=false;render()">'+t("back")+'</button><div class="lt" style="margin:6px 4px 2px">'+t("editW").toUpperCase()+'</div><div class="hint" style="margin:0 4px 10px">'+t("editH")+'</div>'+tplCards(false,true)+'<button class="btn sec" style="margin-top:10px" onclick="editPick=false;newW()">'+t("create")+'</button>';
-  let h='<div class="num" style="font-size:26px;margin:2px 2px 2px">'+t("hello")+' '+esc(S.profile.name)+' 👋</div><div class="hint" style="margin:0 2px 14px">'+t("ready")+'</div><button class="btn" onclick="newW()">'+t("create")+'</button>';
+  let h=resumeBan()+'<div class="num" style="font-size:26px;margin:2px 2px 2px">'+t("hello")+' '+esc(S.profile.name)+' 👋</div><div class="hint" style="margin:0 2px 14px">'+t("ready")+'</div><button class="btn" onclick="newW()">'+t("create")+'</button>';
   if(S.tpl.length)h+='<button class="btn sec" style="margin-top:10px;font-size:16px;padding:15px" onclick="startPick=true;render()">'+t("startW")+'</button>';
   if(S.tpl.length)h+='<button class="btn sec" style="margin-top:8px" onclick="editPick=true;render()">'+t("editW")+'</button>';
   return h;
 }
 function home(){
-  const h=W?workout():dash();
+  const h=(W&&!atHome)?workout():dash();
   $("v-home").innerHTML=h;
   if(W&&picking&&tabK=="home"){const e=$("q");e.value=q;if(qF){qF=false;e.focus()}}
 }
