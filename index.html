@@ -743,7 +743,16 @@ if(S.cur&&S.cur.W&&S.cur.W.exs){W=S.cur.W;cI=typeof S.cur.cI=="number"?S.cur.cI:
   if(cI>=0&&W.exs[cI])draft=draftFor(W.exs[cI]);else cI=-1;
   const r=S.cur.rs;if(r&&r.e>Date.now()+500)startRest(Math.round((r.e-Date.now())/1000),r.n,r.x);}
 setLang(S.lang);
-try{if("serviceWorker" in navigator&&location.protocol=="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+try{if("serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost"||location.hostname=="127.0.0.1")){
+  let rl=false;
+  navigator.serviceWorker.addEventListener("controllerchange",()=>{if(rl)return;rl=true;location.reload()});
+  navigator.serviceWorker.register("sw.js").then(r=>{
+    r.update();
+    setInterval(()=>r.update(),60*60*1000);
+    r.addEventListener("updatefound",()=>{const w=r.installing;if(w)w.addEventListener("statechange",()=>{if(w.state=="installed"&&navigator.serviceWorker.controller)w.postMessage("skip")})});
+  }).catch(()=>{});
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)navigator.serviceWorker.getRegistration().then(r=>r&&r.update()).catch(()=>{})});
+}}catch(e){}
 try{document.addEventListener("visibilitychange",()=>{if(!document.hidden)render()})}catch(e){}
 </script>
 </body></html>
