@@ -74,8 +74,9 @@ nav button.on{background:var(--in);color:var(--ac)}
 .rec{padding:8px 0;font-weight:700}.hide{display:none}svg{display:block}
 .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .lg{display:flex;background:var(--in);border-radius:10px;padding:3px;margin-top:2px}
-.lg button{border:0;background:transparent;color:var(--mu);font-weight:800;font-size:12px;padding:6px 11px;border-radius:8px}
-.lg button.on{background:var(--card);color:var(--ac)}
+.lg button{border:1.5px solid transparent;background:transparent;padding:5px 7px;border-radius:9px;line-height:0;opacity:.45;filter:grayscale(.7)}
+.lg button.on{background:var(--card);border-color:var(--ac);opacity:1;filter:none}
+.lg svg{display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .step.rst div{flex:1}.step.hl{outline:2px solid var(--ac);border-radius:14px}
 
 .hd{align-items:center;margin-bottom:14px}.lg{margin-top:0}
@@ -127,7 +128,7 @@ button.dc.rest,.dc.rest{background:#3b82f6;color:#fff;font-weight:800;cursor:poi
 <div id="toast"></div>
 <div class="app">
   <div class="hd"><button class="me" id="me" onclick="onbOpen(true)"></button>
-  <div class="lg"><button id="l-fr" onclick="setLang('fr')">FR</button><button id="l-en" onclick="setLang('en')">EN</button></div></div>
+  <div class="lg"><button id="l-fr" onclick="setLang('fr')" aria-label="Francais" title="Francais"><svg viewBox="0 0 9 6" width="26" height="18"><rect width="3" height="6" fill="#0055a4"/><rect x="3" width="3" height="6" fill="#fff"/><rect x="6" width="3" height="6" fill="#ef4135"/></svg></button><button id="l-en" onclick="setLang('en')" aria-label="English" title="English"><svg viewBox="0 0 19 10" width="26" height="18"><rect width="19" height="10" fill="#fff"/><g fill="#b22234"><rect width="19" height="1"/><rect y="2" width="19" height="1"/><rect y="4" width="19" height="1"/><rect y="6" width="19" height="1"/><rect y="8" width="19" height="1"/></g><rect width="8" height="5" fill="#3c3b6e"/></svg></button></div></div>
   <div id="onb" class="hide"></div>
   <div id="main">
     <section id="v-home"></section>
