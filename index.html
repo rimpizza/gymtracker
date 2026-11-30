@@ -39,6 +39,11 @@ h2{font-size:22px;margin:0 0 12px;font-weight:800;text-transform:capitalize}
 .step{display:flex;gap:8px}
 .step div{flex:1;display:flex;align-items:center;justify-content:space-between;background:var(--in);border-radius:14px;padding:5px}
 .step b{font-size:17px}
+.step .fld{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.step .fld input{width:100%;background:transparent;border:0;color:var(--tx);font-size:18px;font-weight:800;text-align:center;font-family:inherit;padding:3px 0;border-radius:8px;-moz-appearance:textfield}
+.step .fld input:focus{outline:2px solid var(--ac);background:var(--card)}
+.step .fld input::-webkit-inner-spin-button,.step .fld input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.step .fld small{font-size:11px;color:var(--mu);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .step button{width:46px;height:48px;border:0;border-radius:11px;background:var(--card);color:var(--tx);font-size:24px;font-weight:700}
 .btn{width:100%;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800;background:var(--ac);color:#fff}
 .btn.sec{background:var(--in);color:var(--tx);font-size:14px;padding:12px}
@@ -358,13 +363,16 @@ function lst(){
   if(!h)h='<div class="hint">'+t("typeHint")+'</div>';
   return h;
 }
-function ad(k,d){draft[k]=Math.max(0,Math.round((draft[k]+d)*10)/10);render()}
-function adC(k,d,sm){
-  draft[k]=Math.max(0,Math.round((draft[k]+d)*10)/10);
-  if(k=="spd"||(k=="min"&&sm))draft.km=Math.round(draft.spd*draft.min/60*10)/10;
-  else draft.spd=draft.min?Math.round(draft.km/(draft.min/60)*10)/10:0;
-  render();
+function setD(k,v){const n=parseFloat(String(v).replace(",","."));draft[k]=isNaN(n)||n<0?0:n}
+function setDC(k,v,sm){setD(k,v);link(k,sm);syncC()}
+function syncC(){
+  document.querySelectorAll(".step .fld input[data-k]").forEach(i=>{if(document.activeElement!=i&&draft[i.dataset.k]!=null)i.value=draft[i.dataset.k]});
+  const h=$("cHint");if(h)h.textContent=t("cAvg")+" ≈ "+f(Math.round(spdOf(draft)*10)/10)+" km/h";
 }
+function setDCs(k,v){setDC(k,v,true)}
+function link(k,sm){if(k=="spd"||(k=="min"&&sm))draft.km=Math.round(draft.spd*draft.min/60*10)/10;else draft.spd=draft.min?Math.round(draft.km/(draft.min/60)*10)/10:0}
+function ad(k,d){draft[k]=Math.max(0,Math.round((draft[k]+d)*10)/10);render()}
+function adC(k,d,sm){draft[k]=Math.max(0,Math.round((draft[k]+d)*10)/10);link(k,sm);render()}
 function ok(){
   const ex=W.exs[cI],c=isC(ex.n);
   if(c){const z={c:1,km:draft.km,min:draft.min,spd:draft.spd,inc:draft.inc};ex.sets.push(z);
@@ -444,12 +452,13 @@ function workout(){
       if(z.c){h+='<div class="set eq"><span class="n">🏃</span><span class="val">'+f(Math.round(dist(z)*10)/10)+' <small>km</small> · '+z.min+' <small>min</small>'+(z.inc?' · '+f(z.inc)+' <small>'+incL(n)+'</small>':'')+'</span><span class="tag eq">'+f(Math.round(spdOf(z)*10)/10)+' km/h</span></div>';return}
       if(z.w){h+='<div class="set eq"><span class="n">🔥</span><span class="val">'+f(z.kg)+' <small>kg</small> × '+z.reps+'</span><span class="tag eq">'+t("warmS")+'</span></div>';return}
       const d=delta(n,ri++,z);h+='<div class="set '+d.c+'"><span class="n">'+ri+'</span><span class="val">'+f(z.kg)+' <small>kg</small> × '+z.reps+'</span><span class="tag '+d.c+'">'+d.t+'</span></div>';});
-    const stp=(k,d,lb)=>'<div><button onclick="ad(\''+k+'\','+(-d)+')">−</button><b>'+f(draft[k])+' '+lb+'</b><button onclick="ad(\''+k+'\','+d+')">+</button></div>';
+    const fld=(k,lb,fn)=>'<span class="fld"><input type="number" inputmode="decimal" step="any" min="0" data-k="'+k+'" value="'+draft[k]+'" aria-label="'+esc(lb)+'" oninput="'+fn+'(\''+k+'\',this.value)"><small>'+esc(lb)+'</small></span>';
+    const stp=(k,d,lb)=>'<div><button onclick="ad(\''+k+'\','+(-d)+')">−</button>'+fld(k,lb,"setD")+'<button onclick="ad(\''+k+'\','+d+')">+</button></div>';
     if(C){
-      const SM=spdSel(n),stc=(k,d,lb)=>'<div><button onclick="adC(\''+k+'\','+(-d)+','+SM+')">−</button><b>'+f(draft[k])+' '+lb+'</b><button onclick="adC(\''+k+'\','+d+','+SM+')">+</button></div>';
+      const SM=spdSel(n),stc=(k,d,lb)=>'<div><button onclick="adC(\''+k+'\','+(-d)+','+SM+')">−</button>'+fld(k,lb,SM?"setDCs":"setDC")+'<button onclick="adC(\''+k+'\','+d+','+SM+')">+</button></div>';
       h+='<div class="lbl" style="margin:16px 0 8px">'+t("blocC")+' '+(ex.sets.length+1)+'</div>';
       if(SM)h+='<div class="step">'+stc("spd",0.5,t("cSpdL"))+stc("min",1,t("cMinL"))+'</div><div class="step" style="margin-top:6px">'+stc("km",0.5,t("cKm"))+stc("inc",0.5,incL(n))+'</div><div class="hint" style="margin-top:6px">'+t("cSpeed")+'</div>';
-      else h+='<div class="step">'+stc("min",1,t("cMinL"))+stc("km",0.5,t("cKm"))+'</div><div class="step" style="margin-top:6px">'+stc("inc",1,incL(n))+'</div><div class="hint" style="margin-top:6px">'+t("cAvg")+' ≈ '+f(Math.round(spdOf(draft)*10)/10)+' km/h</div>';
+      else h+='<div class="step">'+stc("min",1,t("cMinL"))+stc("km",0.5,t("cKm"))+'</div><div class="step" style="margin-top:6px">'+stc("inc",1,incL(n))+'</div><div class="hint" id="cHint" style="margin-top:6px">'+t("cAvg")+' ≈ '+f(Math.round(spdOf(draft)*10)/10)+' km/h</div>';
       h+='<button class="btn" style="margin-top:12px" onclick="ok()">'+t("okC")+'</button>';
     }else{
       h+='<div class="row" style="margin:16px 0 8px"><span class="lbl">'+(warm?t("warm"):t("set")+' '+(rn+1)+(ex.plan?' / '+Math.max(ex.plan,rn+1):''))+'</span><button class="chip'+(warm?' ac':'')+'" style="margin:0" onclick="warm=!warm;render()">'+t("warm")+'</button></div>';
