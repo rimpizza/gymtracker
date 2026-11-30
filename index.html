@@ -981,12 +981,6 @@ function prog(){
   if(!hs.length){$("v-prog").innerHTML=pageTitle("prog")+'<div class="card hint" style="padding:18px">'+t("noProg")+'</div>';return}
   const all=[...new Set(hs.flatMap(x=>Object.keys(x.ex)))].sort((a,b)=>nm(a).localeCompare(nm(b),S.lang));
   let h=weekCard()+prCard(all);
-  h+='<div class="card"><div class="lbl">'+t("mine")+'</div><div class="hint" style="margin:2px 0 2px">'+t("mineH")+'</div>';
-  all.forEach(n=>{
-    const v=series(n),p=v.length>1?pct(v[v.length-1],v[v.length-2]):0,pr=v.length>1&&v[v.length-1]>=Math.max(...v.slice(0,-1));
-    h+='<div class="wl"><div><b>'+(pr?'🏆 ':'')+esc(nm(n))+'</b><small>'+(isT(n)?t("tBest"):isC(n)?t("dist"):t("fe"))+' '+mFmt(n,v[v.length-1])+'</small></div>'+spark(v,70,30)+(v.length>1?'<span class="pill '+cl(p)+'">'+fp(p)+'</span>':'<span class="lbl">'+t("nw")+'</span>')+'</div>';
-  });
-  h+='</div>';
   h+=advCard(all);
   $("v-prog").innerHTML=pageTitle("prog")+h;
 }
