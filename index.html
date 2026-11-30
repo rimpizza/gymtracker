@@ -440,7 +440,7 @@ function lst(){
   const L=LIB.filter(x=>x[i].toLowerCase().includes(s)||x[0].toLowerCase().includes(s));
   let h="";
   if(s&&!LIB.some(x=>x[0].toLowerCase()==s||x[1].toLowerCase()==s))h+='<div class="card" style="border-color:var(--ac)"><div class="exn">« '+esc(q.trim())+' »</div><div class="hint">'+t("which")+'</div><div>'+catChips("","pickCat")+'</div></div>';
-  allCats().forEach(c=>{const g=L.filter(x=>catOf(x)==c).sort((a,b)=>a[i].localeCompare(b[i],S.lang));if(!g.length)return;h+='<div class="lt">'+catL(c).toUpperCase()+'</div>'+g.map(x=>'<div class="pkr"><button class="pk" onclick="go('+LIB.indexOf(x)+')"><span>'+(catOf(x)=="cardio"?'🏃 ':'')+esc(x[i])+'</span><small>⏱ '+fmt(x[2])+'</small></button><button class="ro'+(pendLib==x[0]?' cf':'')+'" onclick="delLib('+LIB.indexOf(x)+')" aria-label="'+esc(t("delY"))+'">'+(pendLib==x[0]?t("delC"):'✕')+'</button></div>').join("")});
+  allCats().forEach(c=>{const g=L.filter(x=>catOf(x)==c).sort((a,b)=>a[i].localeCompare(b[i],S.lang));if(!g.length)return;h+='<div class="lt">'+catL(c).toUpperCase()+'</div>'+g.map(x=>'<div class="pkr"><button class="pk" onclick="go('+LIB.indexOf(x)+')"><span>'+(catOf(x)=="cardio"?'🏃 ':'')+esc(x[i])+'</span></button><button class="ro'+(pendLib==x[0]?' cf':'')+'" onclick="delLib('+LIB.indexOf(x)+')" aria-label="'+esc(t("delY"))+'">'+(pendLib==x[0]?t("delC"):'✕')+'</button></div>').join("")});
   if(!h)h='<div class="hint">'+t("typeHint")+'</div>';
   return h;
 }
