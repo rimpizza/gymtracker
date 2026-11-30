@@ -484,11 +484,11 @@ function holdStop(){
 const doneN=ex=>isC(ex.n)?ex.sets.filter(z=>z.c).length:isT(ex.n)?ex.sets.filter(z=>z.tm&&!z.w).length:real(ex.sets).length;
 function restNext(){
   const i=rs&&rs.exi;
-  if(!W||i==null||!W.exs[i])return{lab:t("go"),sub:rs?nm(rs.n):""};
+  if(!W||i==null||!W.exs[i])return{lab:t("go"),sub:rs?nm(rs.n):"",act:"set"};
   const ex=W.exs[i],d=doneN(ex);
-  if(d<(ex.plan||1))return{lab:t("go")+" "+(d+1),sub:nm(ex.n)};
+  if(d<(ex.plan||1))return{lab:t("go")+" "+(d+1),sub:nm(ex.n),act:"set"};
   const nx=W.exs[i+1];
-  return nx?{lab:t("goNext"),sub:nm(nx.n)}:{lab:t("goEnd"),sub:""};
+  return nx?{lab:t("goNext"),sub:nm(nx.n),act:"next"}:{lab:t("goEnd"),sub:"",act:"end"};
 }
 function startRest(sec,n,next){
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
@@ -501,6 +501,7 @@ function startRest(sec,n,next){
     drawRest()},250);drawRest();
 }
 function rAdj(d){if(!rs||rs.done)return;rs.end+=d*1000;rs.total=Math.max(15,rs.total+d);const left=Math.max(0,(rs.end-Date.now())/1000);schedBeep(left);swTimer(left);drawRest()}
+function rGo(){const R=restNext(),i=rs&&typeof rs.exi=="number"?rs.exi:cI;rStop();if(R.act!="set"&&W&&W.exs[i]){cI=i;fin();window.scrollTo(0,0)}}
 function rStop(){clearInterval(ti);clearBeep();try{navigator.serviceWorker&&navigator.serviceWorker.ready.then(r=>r.active&&r.active.postMessage({gt:"cancel"})).catch(()=>{})}catch(e){}rs=null;try{document.title="GymTracker"}catch(e){}drawRest();render()}
 function notif(){
   const R=rs?restNext():{lab:"",sub:""};
@@ -543,7 +544,7 @@ function drawRest(){
     else h+='<div class="lbl" style="color:#9aa0ab;margin-bottom:10px">'+t("holdRun")+'</div><div class="ring"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle cx="100" cy="100" r="88" fill="none" stroke="'+col+'" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p))+'" transform="rotate(-90 100 100)"/></svg><span>'+fmt(rs.left)+'</span></div><div style="opacity:.85;font-weight:700">'+t("holdKeep")+'</div><div style="opacity:.6;margin-top:4px">'+esc(nm(rs.n))+'</div><button class="btn sec" style="margin-top:18px" onclick="holdStop()">'+t("holdStop")+'</button>';
     e.innerHTML=h+'</div>';return;
   }
-  if(rs.done){const R=restNext();h+='<div style="font-size:64px">💥</div><div class="num" style="margin:8px 0">'+t("time")+'</div><div style="opacity:.8;margin-bottom:22px">'+(R.sub?esc(R.sub):'')+'</div><button class="btn" onclick="rStop()">'+R.lab+'</button>'}
+  if(rs.done){const R=restNext();h+='<div style="font-size:64px">💥</div><div class="num" style="margin:8px 0">'+t("time")+'</div><div style="opacity:.8;margin-bottom:22px">'+(R.sub?esc(R.sub):'')+'</div><button class="btn" onclick="rGo()">'+R.lab+'</button>'}
   else{
     const C=2*Math.PI*88,p=Math.max(0,rs.left/rs.total);
     h+='<div class="lbl" style="color:#9aa0ab;margin-bottom:10px">'+t("restL")+'</div><div class="ring"><svg width="200" height="200" viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/><circle cx="100" cy="100" r="88" fill="none" stroke="#ff5a1f" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-p))+'" transform="rotate(-90 100 100)"/></svg><span>'+fmt(rs.left)+'</span></div><div style="opacity:.8">'+(function(){const R=restNext();return esc(R.lab)+(R.sub?' · '+esc(R.sub):'')})()+'</div><div class="g3"><button class="btn sec" onclick="rAdj(-15)">− 15 s</button><button class="btn sec" onclick="rAdj(15)">+ 15 s</button></div><button class="btn sec" style="margin-top:8px" onclick="rStop()">'+t("skip")+'</button>';
