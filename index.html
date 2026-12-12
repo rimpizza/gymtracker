@@ -214,6 +214,7 @@ button.dc.rest,.dc.rest{background:transparent;color:#3b82f6;border:1.5px solid 
 .btn,.chip,.rowb,.ro,.mini,.set,.bigb button{transition:transform .1s,background-color .2s,border-color .2s}
 .btn:active,.chip:active,.rowb .mini:active,.ro:active,.bigb button:active,.set.tp:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
+#guard{position:fixed;inset:0;z-index:95;background:rgba(8,10,13,.7);display:flex;align-items:center;justify-content:center;padding:20px}#guard.hide{display:none}.gbox{width:100%;max-width:360px;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px;text-align:center}
 #splash{position:fixed;inset:0;z-index:999;background:#0b0d10;display:flex;align-items:flex-end;justify-content:center;transition:opacity .45s ease}
 #splash.gone{opacity:0;pointer-events:none}
 #splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -229,6 +230,7 @@ button.dc.rest,.dc.rest{background:transparent;color:#3b82f6;border:1.5px solid 
 <div id="splash" onclick="hideSplash()"><img src="splash.jpg" alt=""><div class="sh"></div><div class="sp"><div class="st">GymTracker</div><div class="ss" id="sps">Chargement…</div><div class="sb"><i></i></div></div></div>
 <div id="toast"></div>
 <div id="undo" role="status"></div>
+<div id="guard" class="hide" role="dialog" aria-modal="true"></div>
 <header id="bar"><div class="in"><span style="width:44px"></span><div class="wm">GYM<span>TRACKER</span></div>
 <button onclick="openSet()" aria-label="Parametres" id="gear"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 9 19.4a1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.6 9a1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg></button></div></header>
 <div id="wbar" class="hide"><div class="in"></div></div>
@@ -401,8 +403,7 @@ function switchProfile(id){
   save();
   clearUndo();se=null;rStop();W=null;cI=-1;closed=false;picking=false;startPick=false;editPick=false;renId=null;tabK="home";editP=false;selDay=null;
   PL.active=id;savePL();loadS();initLib();
-  const c=S.cur;W=null;cI=-1;
-  if(c&&c.W&&c.W.exs){W=c.W;cI=typeof c.cI=="number"?c.cI:-1;closed=!!c.closed;nameIn=c.nameIn||"";if(cI>=0&&W.exs[cI])draft=draftFor(W.exs[cI]);else cI=-1}
+  te=null;restoreCur();
   closeSet();setLang(APP.lang);window.scrollTo(0,0);
 }
 function addProfile(){
@@ -456,7 +457,7 @@ function spark(v,w,h){
 }
 function toast(m,c){const e=$("toast");e.textContent=m;e.className="show "+c;clearTimeout(tt);tt=setTimeout(()=>e.className="",1800)}
 function tab(k){if(k=="home"&&tabK=="home")return goHome();tabK=k;render();window.scrollTo(0,0)}
-function goHome(){pendCx=false;atHome=true;picking=false;cI=-1;startPick=false;editPick=false;tabK="home";render();window.scrollTo(0,0)}
+function goHome(){te=null;pendCx=false;atHome=true;picking=false;cI=-1;startPick=false;editPick=false;tabK="home";render();window.scrollTo(0,0)}
 function goW(){atHome=false;tabK="home";render();window.scrollTo(0,0)}
 
 /* ---------- Profil ---------- */
@@ -565,8 +566,10 @@ function drawRest(){
 }
 
 /* ---------- Séance en cours ---------- */
-function newW(){atHome=false;W={name:"",tplId:null,exs:[],start:null,started:false,end:null,pz:0,pzAt:null,inj:null,rating:0,note:""};startPick=false;cI=-1;closed=false;picking=false;nameIn="";render()}
-function startT(id){atHome=false;
+function newW(){guard(newWNow)}
+function newWNow(){te=null;atHome=false;W={name:"",tplId:null,exs:[],start:null,started:false,end:null,pz:0,pzAt:null,inj:null,rating:0,note:""};startPick=false;cI=-1;closed=false;picking=false;nameIn="";render()}
+function startT(id){if(S.tpl.some(y=>y.id==id))guard(()=>startTNow(id))}
+function startTNow(id){atHome=false;te=null;
   const x=S.tpl.find(y=>y.id==id);if(!x)return;
   W={name:x.name,tplId:id,exs:x.exs.map((n,i)=>({n:n,sets:[],plan:(x.plans&&x.plans[i])||(lastOf(n)||[]).length||3,fromT:true})),start:Date.now(),started:true,end:null,pz:0,pzAt:null,inj:null,rating:0,note:""};
   closed=false;picking=false;nameIn="";startPick=false;tabK="home";
@@ -705,7 +708,7 @@ function fin(){
 }
 function endS(){flushDrops();closed=true;cI=-1;W.end=Date.now();if(!nameIn)nameIn=W.name||"";render();window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
 function cancelW(){
-  if(W&&W.exs.some(e=>e.sets.length||pend0(e).length)&&!pendCx){pendCx=true;render();return}
+  if(isLive()&&!pendCx){pendCx=true;render();return}
   const had=!!(W&&W.exs.some(e=>e.sets.length));
   clearUndo();se=null;W=null;cI=-1;closed=false;picking=false;pendCx=false;atHome=true;S.cur=null;save();render();window.scrollTo(0,0);if(had)toast(t("cxOk"),"dn")}
 function finishW(withTpl){
@@ -862,11 +865,13 @@ function renSave(){const x=S.tpl.find(y=>y.id==renId);if(x&&(renVal||"").trim())
 function syncName(){if(!W||!W.tplId)return;const x=S.tpl.find(y=>y.id==W.tplId);if(x&&(W.name||"").trim()){x.name=W.name.trim();save()}}
 function editT(id){
   const x=S.tpl.find(y=>y.id==id);if(!x)return;
-  W={name:x.name,tplId:id,exs:x.exs.map((n,i)=>({n:n,sets:[],plan:(x.plans&&x.plans[i])||(lastOf(n)||[]).length||3,fromT:true})),start:null,started:false,end:null,pz:0,pzAt:null,inj:null,rating:0,note:""};
+  if(isLive())return teOpen(id);
+  W={edit:true,name:x.name,tplId:id,exs:x.exs.map((n,i)=>({n:n,sets:[],plan:(x.plans&&x.plans[i])||(lastOf(n)||[]).length||3,fromT:true})),start:null,started:false,end:null,pz:0,pzAt:null,inj:null,rating:0,note:""};
   cI=-1;closed=false;picking=false;editPick=false;startPick=false;tabK="home";render();window.scrollTo(0,0);
 }
 const resumeBan=()=>(W&&W.started&&!closed)?'<div class="card tp" onclick="goW()" style="border-color:var(--act)"><div class="row"><div><b>'+(W.pzAt?'⏸ '+t("pausedT"):'▶ '+t("ongoingT"))+'</b><div class="hint" style="margin:2px 0 0">'+esc(W.name||t("newW"))+' · '+fmtD(wDur())+' · '+t("tapBack")+'</div></div><span class="pill eq">→</span></div></div>':(W?'<div class="card tp" onclick="goW()" style="border-color:var(--act)"><div class="row"><div><b>'+t("prepT")+'</b><div class="hint" style="margin:2px 0 0">'+esc(W.name||t("newW"))+' · '+t("tapBack")+'</div></div><span class="pill eq">→</span></div></div>':'');
 function dash(){
+  if(te)return teUI();
   if(startPick&&S.tpl.length)return '<button class="btn sec" style="width:auto;margin-bottom:10px" onclick="startPick=false;render()">'+t("back")+'</button><div class="lt" style="margin:6px 4px 8px">'+t("savedW").toUpperCase()+'</div>'+tplCards(true,false);
   if(editPick&&S.tpl.length)return '<button class="btn sec" style="width:auto;margin-bottom:10px" onclick="editPick=false;render()">'+t("back")+'</button><div class="lt" style="margin:6px 4px 2px">'+t("editW").toUpperCase()+'</div><div class="hint" style="margin:0 4px 10px">'+t("editH")+'</div>'+tplCards(false,true)+'<button class="btn sec" style="margin-top:10px" onclick="editPick=false;newW()">'+t("create")+'</button>';
   let h=resumeBan()+'<div class="num" style="font-size:26px;margin:2px 2px 2px">'+t("hello")+' '+esc(S.profile.name)+' 👋</div><div class="hint" style="margin:0 2px 14px">'+t("ready")+'</div><button class="btn" onclick="newW()">'+t("create")+'</button>';
@@ -1149,7 +1154,7 @@ function render(){
   home();tplv();prog();weightv();wbar();
   if(W&&W.started)lastPc=sessStat().pc;else lastPc=0;
   if(W&&W.started&&!closed&&tabK!="home"){const e=$("v-"+tabK);e.innerHTML='<div class="card tp" onclick="tab(\'home\')" style="border-color:var(--act)"><div class="row"><div><b>'+(W.pzAt?'⏸ '+t("pausedT"):'▶ '+t("ongoingT"))+'</b><div class="hint" style="margin:2px 0 0">'+esc(W.name||t("newW"))+' · '+fmtD(wDur())+' · '+t("tapBack")+'</div></div><span class="pill eq">→</span></div></div>'+e.innerHTML}
-  S.cur=W?{W:W,cI:cI,closed:closed,nameIn:nameIn,rs:rs&&!rs.done?{e:rs.end,n:rs.n,x:rs.next,t:rs.total}:null}:null;save();
+  persist();
 }
 
 /* ---------- Textes ajoutés ---------- */
@@ -1331,7 +1336,7 @@ const okSets=a=>arr(a,okSet);
 const okHist=h=>isO(h)&&isN(h.t)&&obj(h.ex,okSets)&&opt(h.name,isS)&&opt(h.note,isS)&&opt(h.rating,isN)&&opt(h.dur,isN)&&opt(h.tplId,isN)&&opt(h.inj,okInj);
 const okInj=i=>isO(i)&&INJ.some(x=>x[0]==i.part)&&opt(i.phase,isS)&&opt(i.note,isS);
 const okTpl=x=>isO(x)&&isN(x.id)&&isS(x.name)&&arr(x.exs,isS)&&opt(x.plans,p=>arr(p,isN));
-const okCur=c=>isO(c)&&(!c.W||(isO(c.W)&&arr(c.W.exs,e=>isO(e)&&isS(e.n)&&okSets(e.sets)&&opt(e.pd,p=>arr(p,okPart)))&&opt(c.W.inj,okInj)));
+const okCur=c=>isO(c)&&opt(c.draft,o=>obj(o,v=>opt(v,isN)))&&opt(c.rs,r=>isO(r)&&isN(r.e)&&isN(r.t)&&isS(r.n))&&(!c.W||(isO(c.W)&&arr(c.W.exs,e=>isO(e)&&isS(e.n)&&okSets(e.sets)&&opt(e.pd,p=>arr(p,okPart)))&&opt(c.W.inj,okInj)));
 /* données d'un profil : seuls les champs présents sont contrôlés, les anciennes sauvegardes restent valables */
 function okData(d){
   return isO(d)&&arr(d.hist,okHist)&&opt(d.tpl,a=>arr(a,okTpl))&&opt(d.profile,okProfile)
@@ -1418,7 +1423,7 @@ function importText(text){
   if(!B){toast(t("impKo"),"dn");return false}
   const me=PL.list.find(x=>x.id==PL.active)||{name:""};
   const count=B.full?B.list.reduce((n,p)=>n+((B.data[p.id]||{}).hist||[]).length,0):B.data.hist.length;
-  if(!confirm(t(B.full?"impAll":"impOne").replace("%1",B.full?B.list.length:me.name).replace("%2",count)))return false;
+  if(!confirm(t(B.full?"impAll":"impOne").replace("%1",B.full?B.list.length:me.name).replace("%2",count)+(isLive()?t("impActive"):"")))return false;
   if(!makeBackup()){alert(t("impNoBk"));return false}
   try{download("gymtracker-securite")}catch(e){}
   let next;try{next=importKeys(B)}catch(e){toast(t("impKo"),"dn");return false}
@@ -1433,15 +1438,94 @@ function impData(inp){
 const readSafety=()=>{try{const b=JSON.parse(localStorage.getItem(BKK));return b&&b.keys&&b.keys[PLK]?b:null}catch(e){return null}};
 function restoreSafety(){
   const b=readSafety();if(!b)return;
-  if(!confirm(t("bkQ").replace("%1",new Date(b.t).toLocaleString(t("loc")))))return;
+  if(!confirm(t("bkQ").replace("%1",new Date(b.t).toLocaleString(t("loc")))+(isLive()?t("impActive"):"")))return;
   if(!makeBackup()){alert(t("impNoBk"));return}
   applyKeys(b.keys);
 }
+/* ---------- Protection et reprise de la séance en cours ---------- */
+Object.assign(T.fr,{guardT:"Une séance est déjà en cours",guardH:"%1 · %2 série(s) notée(s). Abandonner l’efface définitivement.",guardR:"Reprendre la séance actuelle",guardD:"L’abandonner",teH:"Ta séance en cours n’est pas touchée.",teAdd:"＋ Ajouter un exercice",impActive:"\n\nAttention : la séance en cours peut être remplacée."});
+Object.assign(T.en,{guardT:"A workout is already in progress",guardH:"%1 · %2 set(s) logged. Discarding erases it for good.",guardR:"Resume current workout",guardD:"Discard it",teH:"Your workout in progress is not affected.",teAdd:"＋ Add an exercise",impActive:"\n\nWarning: the workout in progress may be replaced."});
+Object.assign(T.ko,{guardT:"진행 중인 운동이 있습니다",guardH:"%1 · 기록된 세트 %2개. 버리면 완전히 삭제됩니다.",guardR:"현재 운동 이어하기",guardD:"버리기",teH:"진행 중인 운동은 그대로 유지됩니다.",teAdd:"＋ 종목 추가",impActive:"\n\n주의: 진행 중인 운동이 대체될 수 있습니다."});
+
+/* un brouillon de modification de programme resté intact n'est pas une séance */
+function isLive(){
+  if(!W)return false;
+  if(W.started||W.exs.some(e=>e.sets.length||pend0(e).length))return true;
+  if(!W.exs.length)return false;
+  const x=W.edit&&S.tpl.find(y=>y.id==W.tplId);
+  return !(x&&W.name==x.name&&W.exs.length==x.exs.length&&W.exs.every((e,i)=>e.n==x.exs[i]&&e.plan==((x.plans&&x.plans[i])||e.plan)));
+}
+let guardNext=null;
+function guard(next){
+  if(!isLive())return next();
+  guardNext=next;
+  const n=W.exs.reduce((a,e)=>a+e.sets.length+(pend0(e).length?1:0),0),g=$("guard");
+  g.innerHTML='<div class="gbox"><div class="exn">'+t("guardT")+'</div><div class="hint" style="margin:6px 0 16px">'+esc(t("guardH").replace("%1",W.name||t("newW")).replace("%2",n))+'</div><button class="btn" onclick="guardResume()">'+t("guardR")+'</button><button class="btn dgro" style="margin-top:14px;font:700 15px system-ui,sans-serif;text-transform:none;padding:13px" onclick="guardDiscard()">'+t("guardD")+'</button></div>';
+  g.classList.remove("hide");
+}
+function guardClose(){guardNext=null;$("guard").classList.add("hide")}
+function guardResume(){
+  guardClose();if(selDay)closeDay();te=null;startPick=false;editPick=false;atHome=false;picking=false;tabK="home";
+  if(W.started&&!closed&&!W.pzAt&&cI<0&&W.exs.length)openEx(resumeIdx());else render();
+  window.scrollTo(0,0);
+}
+function guardDiscard(){
+  const next=guardNext;guardClose();
+  clearUndo();se=null;W=null;cI=-1;closed=false;picking=false;pendCx=false;nameIn="";
+  rStop();if(next)next();
+}
+
+/* tout l'état nécessaire pour reprendre au même endroit */
+function persist(){
+  S.cur=W?{W:W,cI:cI,closed:closed,nameIn:nameIn,atHome:atHome,draft:draft,warm:warm,drop:drop,held:held,
+    rs:rs&&!rs.done?{e:rs.end,n:rs.n,x:rs.next,t:rs.total,exi:rs.exi,hold:!!rs.hold}:null}:null;
+  save();
+}
+function restoreCur(){
+  const c=S.cur;W=null;cI=-1;closed=false;nameIn="";atHome=false;warm=false;drop=false;held=false;
+  if(!c||!c.W||!c.W.exs)return;
+  W=c.W;cI=typeof c.cI=="number"&&W.exs[c.cI]?c.cI:-1;closed=!!c.closed;nameIn=c.nameIn||"";atHome=!!c.atHome;
+  if(cI>=0){draft=c.draft?Object.assign({},c.draft):draftFor(W.exs[cI]);warm=!!c.warm;drop=!!c.drop;held=!!c.held}
+  const r=c.rs;if(!r)return;
+  const left=Math.round((r.e-Date.now())/1000);
+  if(r.hold){
+    if(left>0){startHold(left,r.n);rs.end=r.e;rs.total=r.t}
+    else{draft.tm=r.t;held=true}
+  }else if(left>0){startRest(left,r.n,r.x);rs.end=r.e;rs.total=r.t;if(typeof r.exi=="number")rs.exi=r.exi;drawRest()}
+}
+/* saisies qui ne redessinent pas l'écran (charge, nom, note) et mise en arrière-plan */
+["input","change"].forEach(ev=>document.addEventListener(ev,()=>{if(W)persist()}));
+window.addEventListener("pagehide",()=>{if(W)persist()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&W)persist()});
+
+/* ---------- Modifier un programme pendant une séance, sans y toucher ---------- */
+let te=null;
+function teOpen(id){
+  const x=S.tpl.find(y=>y.id==id);if(!x)return;
+  te={id:id,name:x.name,exs:x.exs.map((n,i)=>({n:n,plan:(x.plans&&x.plans[i])||(lastOf(n)||[]).length||3}))};render();window.scrollTo(0,0);
+}
+function teMove(i,d){const a=te.exs,j=i+d;if(j<0||j>=a.length)return;const x=a[i];a[i]=a[j];a[j]=x;render()}
+function teDel(i){te.exs.splice(i,1);render()}
+function tePlan(i,d){te.exs[i].plan=Math.max(1,Math.min(15,te.exs[i].plan+d));render()}
+function teAdd(n){if(!n||!ensure(n))return;te.exs.push({n:n,plan:isC(n)?1:((lastOf(n)||[]).length||3)});render()}
+function teSave(){
+  const x=S.tpl.find(y=>y.id==te.id),name=te.name.trim();
+  if(!name){toast(t("needName"),"dn");return}
+  if(!x||!te.exs.length)return;
+  x.name=name;x.exs=te.exs.map(e=>e.n);x.plans=te.exs.map(e=>e.plan);
+  if(W&&W.tplId==te.id)W.name=name;
+  te=null;toast(t("savedT"),"up");render();
+}
+function teUI(){
+  const names=[...new Set(LIB.map(x=>x[0]).concat(PRESET.map(x=>x[0]).filter(n=>!(S.hidden||[]).includes(n))))].filter(n=>!te.exs.some(e=>e.n==n)).sort((a,b)=>nm(a).localeCompare(nm(b),S.lang));
+  return '<div class="lt" style="margin:6px 4px 2px">'+t("editW").toUpperCase()+'</div><div class="hint" style="margin:0 4px 10px">'+t("teH")+'</div><div class="card"><input class="inp" id="ten" maxlength="40" value="'+esc(te.name)+'" oninput="te.name=this.value">'
+    +te.exs.map((e,i)=>'<div class="pl"><span style="flex:1">'+esc(nm(e.n))+'<div class="row" style="justify-content:flex-start;margin-top:4px"><button class="ed" onclick="tePlan('+i+',-1)">−</button><span class="hint" style="margin:0">'+e.plan+' '+t("planS")+'</span><button class="ed" onclick="tePlan('+i+',1)">+</button></div></span><span class="gr"><button class="ed" onclick="teMove('+i+',-1)"'+(i?'':' disabled')+'>↑</button><button class="ed" onclick="teMove('+i+',1)"'+(i<te.exs.length-1?'':' disabled')+'>↓</button><button class="ed" onclick="teDel('+i+')">✕</button></span></div>').join("")
+    +'<select class="inp" aria-label="'+esc(t("teAdd"))+'" onchange="teAdd(TEN[this.value])"><option value="">'+t("teAdd")+'</option>'+((TEN=names).map((n,i)=>'<option value="'+i+'">'+esc(nm(n))+'</option>').join(""))+'</select><button class="btn" onclick="teSave()"'+(te.exs.length?'':' disabled')+'>'+t("saveBtn")+'</button><button class="btn sec" style="margin-top:8px" onclick="te=null;render()">'+t("cancel")+'</button></div>';
+}
+let TEN=[];
 
 applyTheme();initLib();
-if(S.cur&&S.cur.W&&S.cur.W.exs){W=S.cur.W;cI=typeof S.cur.cI=="number"?S.cur.cI:-1;closed=!!S.cur.closed;nameIn=S.cur.nameIn||"";
-  if(cI>=0&&W.exs[cI])draft=draftFor(W.exs[cI]);else cI=-1;
-  const r=S.cur.rs;if(r&&r.e>Date.now()+500)startRest(Math.round((r.e-Date.now())/1000),r.n,r.x);}
+restoreCur();
 function hideSplash(){const e=$("splash");if(!e||e.classList.contains("gone"))return;e.classList.add("gone");setTimeout(()=>{if(e.parentNode)e.parentNode.removeChild(e)},500)}
 setTimeout(hideSplash,1250);
 setLang(S.lang);
