@@ -203,7 +203,7 @@ button.dc.rest,.dc.rest{background:transparent;color:#3b82f6;border:1.5px solid 
 .er{display:flex;gap:8px;align-items:center;margin-top:8px}.er label{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px}
 .er input{width:100%;min-height:44px;background:var(--in);color:var(--tx);border:1.5px solid var(--ln);border-radius:10px;font-size:18px;font-weight:800;text-align:center;font-family:inherit}
 .er input:focus{outline:2px solid var(--act)}.er small{font-size:11px;color:var(--mu);font-weight:700;text-transform:uppercase}.er .pn{font-weight:800;color:var(--mu);width:14px}
-.pend{display:flex;align-items:center;gap:8px;background:var(--acs);border-radius:10px;padding:4px 4px 4px 10px;margin-bottom:6px;font-weight:700}.pend span{flex:1}
+.pend{display:flex;align-items:center;gap:8px;background:var(--acs);border-radius:10px;padding:4px 4px 4px 10px;margin-bottom:6px;font-weight:700}.pend .pn{width:18px;color:var(--mu)}
 .sw{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px}
 .sw button{background:var(--in);border:2px solid transparent;border-radius:12px;padding:8px 2px;color:var(--tx);font-family:inherit;font-size:12px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:5px;min-height:64px}
 .sw button.on{border-color:var(--tx)}.sw i{width:28px;height:28px;border-radius:50%;background:var(--c);color:var(--k);display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800}
@@ -215,6 +215,13 @@ button.dc.rest,.dc.rest{background:transparent;color:#3b82f6;border:1.5px solid 
 .btn:active,.chip:active,.rowb .mini:active,.ro:active,.bigb button:active,.set.tp:active{transform:scale(.97)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition:none!important}}
 #guard{position:fixed;inset:0;z-index:95;background:rgba(8,10,13,.7);display:flex;align-items:center;justify-content:center;padding:20px}#guard.hide{display:none}.gbox{width:100%;max-width:360px;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:18px;text-align:center}
+.demo{margin-top:14px;border-top:1px solid var(--ln);padding-top:12px}.demo .exn{font-size:19px}
+.dbox{border:1.5px dashed var(--ln);border-radius:14px;padding:14px;pointer-events:none;user-select:none}.dbox .pbar{height:10px}
+.dic{width:44px;height:44px;border-radius:50%;background:var(--acs);color:var(--act);display:flex;align-items:center;justify-content:center}
+.dic svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+.dbtn{background:var(--ac);color:var(--onac);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:700}
+.pend input{width:100%;min-width:0;min-height:44px;background:var(--in);color:var(--tx);border:1.5px solid var(--ln);border-radius:9px;font-size:17px;font-weight:800;text-align:center;font-family:inherit}
+.pend input:focus{outline:2px solid var(--act)}.pend label{flex:1;display:flex;align-items:center;gap:4px;min-width:0}.pend small{color:var(--mu);font-size:11px}
 #splash{position:fixed;inset:0;z-index:999;background:#0b0d10;display:flex;align-items:flex-end;justify-content:center;transition:opacity .45s ease}
 #splash.gone{opacity:0;pointer-events:none}
 #splash img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -805,14 +812,14 @@ function workout(){
       h+='<button class="btn" style="margin-top:12px" onclick="ok()">'+t("okC")+'</button>';
     }else{
       const pd0=pend0(ex),dm=!warm&&(drop||pd0.length>0);
-      if(dm)h+='<div class="lbl" style="margin:14px 0 6px">'+t("drop")+' · '+t("part")+' '+(pd0.length+1)+'</div>'+pd0.map((p,j)=>'<div class="pend"><span>'+(j+1)+'. '+f(p.kg)+' kg × '+p.reps+'</span><button class="ro" onclick="delPart('+j+')" aria-label="✕ '+esc(t("part"))+' '+(j+1)+'">✕</button></div>').join("");
+      if(dm)h+='<div class="lbl" style="margin:14px 0 6px">'+t("drop")+' · '+t("part")+' '+(pd0.length+1)+'</div>'+pd0.map((p,j)=>'<div class="pend"><span class="pn">'+(j+1)+'</span>'+[["kg","kg"],["reps","reps"]].map(k=>'<label><input type="text" inputmode="'+(k[0]=="kg"?"decimal":"numeric")+'" value="'+p[k[0]]+'" aria-label="'+esc(t("part"))+' '+(j+1)+' '+k[1]+'" oninput="setPart('+j+',\''+k[0]+'\',this.value)" onchange="render()"><small>'+k[1]+'</small></label>').join("")+'<button class="ro" onclick="delPart('+j+')" aria-label="✕ '+esc(t("part"))+' '+(j+1)+'">✕</button></div>').join("");
       else h+='<div style="height:10px"></div>';
       h+='<div class="big2">'+bigfld("kg",2.5,"KG")+bigfld("reps",1,"REPS")+'</div>';
       h+='<button class="rowb'+(warm?' on':'')+'" onclick="toggleWarm()"><span>'+t("warm")+(warm?' · '+t("warmH"):'')+'</span><span>'+(warm?'✓':'›')+'</span></button>';
       h+='<button class="rowb'+(dm?' on':'')+'" onclick="toggleDrop()"><span>'+t("drop")+(dm?' · '+t("dropH"):'')+'</span><span>'+(dm?'✓':'›')+'</span></button>';
       const fini=!warm&&!dm&&rn>=(ex.plan||1);
       h+=planRow()+restRow(n,chg,hl)+(dm
-        ?(pd0.length?'<button class="btn" style="margin-top:12px" onclick="ok()">✓ '+t("endDrop")+' ('+(pd0.length+1)+')</button><button class="btn sec" style="margin-top:12px" onclick="addPart()">'+t("addPart")+'</button>':'<button class="btn" style="margin-top:12px" onclick="addPart()">'+t("addPart")+'</button>')
+        ?'<button class="btn sec" style="margin-top:12px;font-size:17px;padding:15px" onclick="addPart()">'+t("addPart")+'</button><button class="btn" style="margin-top:12px" onclick="ok()"'+(pd0.length?'':' disabled')+'>✓ '+t("endDrop")+(pd0.length?' ('+(pd0.length+1)+')':'')+'</button>'
         :fini
         ?'<button class="btn" style="margin-top:12px" onclick="fin()">'+(cI+1<W.exs.length?t("nextEx2"):t("finishW2"))+'</button><button class="btn sec" style="margin-top:8px" onclick="addSet()">'+t("addSet")+'</button>'
         :'<button class="btn" style="margin-top:12px" onclick="ok()">'+(warm?t("okW"):t("valid"))+'</button>');
@@ -1158,9 +1165,9 @@ function render(){
 }
 
 /* ---------- Textes ajoutés ---------- */
-Object.assign(T.fr,{appear:"Apparence",themeL:"Thème",accent:"Couleur d’accentuation",preview:"Aperçu",c_orange:"Orange",c_blue:"Bleu",c_red:"Rouge",c_green:"Vert",c_violet:"Violet",c_pink:"Rose",c_cyan:"Cyan",c_yellow:"Jaune",drop:"Drop Set",dropH:"sans repos",part:"Partie",addPart:"＋ Enchaîner une partie",endDrop:"Terminer le Drop Set",dropQuit:"Abandonner les parties du Drop Set en cours ?",undo:"Annuler",logged:"Série enregistrée",deleted:"Série supprimée",delSet:"Supprimer la série",editS:"Modifier la série",lastSetQ:"C’est la dernière série : la séance entière sera supprimée. Continuer ?",badVal:"Vérifie les valeurs (au moins 1 rép).",prB:"Record",setsW:"séries",exW:"exercices terminés",progW:"Progression de la séance",tapEdit:"Touche une série pour la corriger"});
-Object.assign(T.en,{appear:"Appearance",themeL:"Theme",accent:"Accent color",preview:"Preview",c_orange:"Orange",c_blue:"Blue",c_red:"Red",c_green:"Green",c_violet:"Purple",c_pink:"Pink",c_cyan:"Cyan",c_yellow:"Yellow",drop:"Drop Set",dropH:"no rest",part:"Part",addPart:"＋ Chain another part",endDrop:"Finish Drop Set",dropQuit:"Discard the parts of the current Drop Set?",undo:"Undo",logged:"Set logged",deleted:"Set deleted",delSet:"Delete set",editS:"Edit set",lastSetQ:"This is the last set: the whole workout will be deleted. Continue?",badVal:"Check the values (at least 1 rep).",prB:"PR",setsW:"sets",exW:"exercises done",progW:"Workout progress",tapEdit:"Tap a set to fix it"});
-Object.assign(T.ko,{appear:"화면 설정",themeL:"테마",accent:"강조 색상",preview:"미리보기",c_orange:"주황",c_blue:"파랑",c_red:"빨강",c_green:"초록",c_violet:"보라",c_pink:"분홍",c_cyan:"청록",c_yellow:"노랑",drop:"드롭 세트",dropH:"휴식 없음",part:"파트",addPart:"＋ 파트 이어서",endDrop:"드롭 세트 완료",dropQuit:"진행 중인 드롭 세트 파트를 버릴까요?",undo:"실행 취소",logged:"세트 기록됨",deleted:"세트 삭제됨",delSet:"세트 삭제",editS:"세트 수정",lastSetQ:"마지막 세트입니다. 운동 전체가 삭제됩니다. 계속할까요?",badVal:"값을 확인하세요 (최소 1회).",prB:"기록 경신",setsW:"세트",exW:"종목 완료",progW:"운동 진행률",tapEdit:"세트를 눌러 수정"});
+Object.assign(T.fr,{appear:"Apparence",themeL:"Thème",accent:"Couleur d’accentuation",preview:"Aperçu",c_orange:"Orange",c_blue:"Bleu",c_red:"Rouge",c_green:"Vert",c_violet:"Violet",c_pink:"Rose",c_cyan:"Cyan",c_yellow:"Jaune",drop:"Drop Set",dropH:"sans repos",part:"Partie",addPart:"＋ Ajouter un drop",prevT:"Aperçu de la couleur",prevEx:"Exemple, non cliquable",prevBtn:"Bouton",prevAuto:"Appliqué et enregistré automatiquement",endDrop:"Terminer le Drop Set",dropQuit:"Abandonner les parties du Drop Set en cours ?",undo:"Annuler",logged:"Série enregistrée",deleted:"Série supprimée",delSet:"Supprimer la série",editS:"Modifier la série",lastSetQ:"C’est la dernière série : la séance entière sera supprimée. Continuer ?",badVal:"Vérifie les valeurs (au moins 1 rép).",prB:"Record",setsW:"séries",exW:"exercices terminés",progW:"Progression de la séance",tapEdit:"Touche une série pour la corriger"});
+Object.assign(T.en,{appear:"Appearance",themeL:"Theme",accent:"Accent color",preview:"Preview",c_orange:"Orange",c_blue:"Blue",c_red:"Red",c_green:"Green",c_violet:"Purple",c_pink:"Pink",c_cyan:"Cyan",c_yellow:"Yellow",drop:"Drop Set",dropH:"no rest",part:"Part",addPart:"＋ Add Drop",prevT:"Color preview",prevEx:"Example, not clickable",prevBtn:"Button",prevAuto:"Applied and saved automatically",endDrop:"Finish Drop Set",dropQuit:"Discard the parts of the current Drop Set?",undo:"Undo",logged:"Set logged",deleted:"Set deleted",delSet:"Delete set",editS:"Edit set",lastSetQ:"This is the last set: the whole workout will be deleted. Continue?",badVal:"Check the values (at least 1 rep).",prB:"PR",setsW:"sets",exW:"exercises done",progW:"Workout progress",tapEdit:"Tap a set to fix it"});
+Object.assign(T.ko,{appear:"화면 설정",themeL:"테마",accent:"강조 색상",preview:"미리보기",c_orange:"주황",c_blue:"파랑",c_red:"빨강",c_green:"초록",c_violet:"보라",c_pink:"분홍",c_cyan:"청록",c_yellow:"노랑",drop:"드롭 세트",dropH:"휴식 없음",part:"파트",addPart:"＋ 드롭 추가",prevT:"색상 미리보기",prevEx:"예시 (누를 수 없음)",prevBtn:"버튼",prevAuto:"자동으로 적용 및 저장됩니다",endDrop:"드롭 세트 완료",dropQuit:"진행 중인 드롭 세트 파트를 버릴까요?",undo:"실행 취소",logged:"세트 기록됨",deleted:"세트 삭제됨",delSet:"세트 삭제",editS:"세트 수정",lastSetQ:"마지막 세트입니다. 운동 전체가 삭제됩니다. 계속할까요?",badVal:"값을 확인하세요 (최소 1회).",prB:"기록 경신",setsW:"세트",exW:"종목 완료",progW:"운동 진행률",tapEdit:"세트를 눌러 수정"});
 
 /* ---------- Couleur d'accentuation : [aplat, texte sur aplat, texte en clair, texte en sombre, initiale d'avatar] ---------- */
 const ACC={
@@ -1179,7 +1186,7 @@ function applyAccent(){
 function setAccent(k){APP.accent=k;saveApp();applyAccent();drawSet()}
 function accentUI(){
   const cur=ACC[APP.accent]?APP.accent:"orange";
-  return '<div class="lbl" style="margin-top:14px">'+t("accent")+'</div><div class="sw">'+Object.keys(ACC).map(k=>'<button class="'+(k==cur?'on':'')+'" style="--c:'+ACC[k][0]+';--k:'+ACC[k][1]+'" onclick="setAccent(\''+k+'\')" aria-pressed="'+(k==cur)+'"><i>'+(k==cur?'✓':'')+'</i><span>'+t("c_"+k)+'</span></button>').join("")+'</div><div class="lbl" style="margin-top:12px">'+t("preview")+'</div><div class="pbar" style="margin:8px 0"><i style="width:66%"></i></div><div class="btn" style="text-align:center;padding:12px;font-size:16px">'+t("valid")+'</div>';
+  return '<div class="lbl" style="margin-top:14px">'+t("accent")+'</div><div class="sw">'+Object.keys(ACC).map(k=>'<button class="'+(k==cur?'on':'')+'" style="--c:'+ACC[k][0]+';--k:'+ACC[k][1]+'" onclick="setAccent(\''+k+'\')" aria-pressed="'+(k==cur)+'"><i>'+(k==cur?'✓':'')+'</i><span>'+t("c_"+k)+'</span></button>').join("")+'</div><div class="demo"><div class="exn">'+t("prevT")+'</div><div class="hint" style="margin:0 0 10px">'+t("prevEx")+'</div><div class="dbox" aria-hidden="true"><div class="row" style="justify-content:flex-start"><span class="dic">'+SVG.prog+'</span><b style="flex:1">✓ '+t("c_"+cur)+'</b><span class="dbtn">'+t("prevBtn")+'</span></div><div class="pbar" style="margin-top:12px"><i style="width:66%"></i></div></div><div class="hint" style="margin:10px 0 0">✓ '+t("prevAuto")+'</div></div>';
 }
 
 /* ---------- Drop Set ---------- */
@@ -1195,6 +1202,10 @@ function addPart(){
   const ex=W.exs[cI];if(!(draft.reps>=1)){toast(t("badVal"),"dn");return}
   ex.pd=pend0(ex).concat({kg:draft.kg,reps:Math.round(draft.reps)});
   draft.kg=Math.max(0,Math.round(draft.kg*0.8/2.5)*2.5);haptic(20);render();
+}
+function setPart(j,k,v){
+  const p=pend0(W.exs[cI])[j],n=Number(String(v).trim().replace(",","."));
+  if(p&&String(v).trim()&&isFinite(n)&&(k=="kg"?n>=0:n>=1&&Number.isInteger(n)))p[k]=n;
 }
 function delPart(i){const ex=W.exs[cI],p=ex.pd.splice(i,1)[0];if(!ex.pd.length){draft.kg=p.kg;draft.reps=p.reps;drop=true}render()}
 /* des parties non validées en fin de séance sont conservées, jamais perdues */
@@ -1307,7 +1318,7 @@ function editorUI(){
   else if(z.tm)h+='<div class="er">'+fld(0,"tm",t("tSec"))+'</div>';
   else{
     h+=se.v.map((p,j)=>'<div class="er">'+(se.v.length>1?'<span class="pn">'+(j+1)+'</span>':'')+fld(j,"kg","KG")+fld(j,"reps","REPS")+(se.v.length>1?'<button class="ro" onclick="seDelPart('+j+')" aria-label="✕ '+esc(t("part"))+' '+(j+1)+'">✕</button>':'')+'</div>').join("");
-    if(!z.w)h+='<button class="chip" onclick="seAddPart()">'+t("drop")+' ＋ '+t("part")+'</button>';
+    if(!z.w)h+='<button class="chip" onclick="seAddPart()">'+t("addPart")+'</button>';
   }
   return h+'<button class="btn" style="margin-top:10px" onclick="seSave()">'+t("saveBtn")+'</button><div class="row" style="margin-top:14px;gap:14px"><button class="btn sec" onclick="seCancel()">'+t("cancel")+'</button><button class="btn dgro" style="font:700 15px system-ui,sans-serif;text-transform:none;padding:12px" onclick="seDelete()">'+t("delSet")+'</button></div></div>';
 }
